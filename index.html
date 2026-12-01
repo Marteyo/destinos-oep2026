@@ -342,7 +342,7 @@ const C=RAW.map(r=>({cod:r[0],name:r[1],prov:r[2],zone:r[3],lat:r[4],lon:r[5],ce
 const SCH={1:["MT-MT-N","L-L-L-L-L"],2:["T-MT-MN","L-L-L-L-L"],3:["MT-L-MT-N","L-L-L-L"],4:["CIS","turnos propios"]};
 const ANT=["< 3 años","3 a 6 años","6 a 9 años","> 9 años"];
 const ORIGINS=[
- ["Ontinyent (46870)",38.8217,-0.6067],["Valencia",39.4699,-0.3763],["Xàtiva",38.9897,-0.5185],["Alcoi",38.6983,-0.4736],
+ ["Ontinyent",38.8217,-0.6067],["Valencia",39.4699,-0.3763],["Xàtiva",38.9897,-0.5185],["Alcoi",38.6983,-0.4736],
  ["Gandia",38.9675,-0.1810],["Alicante",38.3452,-0.4810],["Elche",38.2669,-0.6984],["Castellón de la Plana",39.9864,-0.0513],
  ["Albacete",38.9943,-1.8585],["Murcia",37.9922,-1.1307],["Madrid",40.4168,-3.7038],["Otra (coordenadas)",null,null]];
 const ZONE_COL={pen:"var(--accent)",bal:"var(--warm)",can:"var(--bad)",ceu:"var(--mid)"};
@@ -441,7 +441,7 @@ const RT=[
 [951,618,912,593,930,605,901,592,985,662,687,460,78,56,107,86,295,195,346,253,205,137,78,56,522,361,668,459,657,428,682,461,403,264,403,264,373,258,425,278,439,292,355,233,337,216,10,12,24,25,142,103,297,195,313,214,304,208,337,222,337,222,513,351,629,407,747,489,639,421,646,460,491,326,593,384,616,412,340,236,435,301,541,364,862,570,808,556,210,146,550,413,550,413,550,413,533,365,443,310,289,207,617,420,347,253,412,287,357,241,519,359,481,351,989,640,617,421,405,276,10,12,425,278,522,361,533,365,289,196,403,264,205,137,398,257],
 [552,363,513,339,531,351,502,337,586,408,390,285,417,276,359,252,420,280,471,338,360,241,417,276,523,363,406,267,304,207,324,244,38,35,38,35,40,51,34,34,45,49,51,45,73,57,408,268,391,258,262,186,157,115,174,135,165,118,66,55,66,55,114,97,245,170,348,235,240,167,247,206,92,72,228,155,217,158,316,227,266,194,339,230,463,316,424,319,542,381,633,425,633,425,633,425,662,452,384,262,404,282,615,399,347,247,541,375,486,328,522,359,512,387,590,386,615,400,534,363,408,268,34,34,523,363,662,452,418,282,38,35,360,241,4,8]];
 const RT_IDX=new Map(RT_COD.map((c,i)=>[c,i]));
-const DEF={origin:0,lat:38.8217,lon:-0.6067,home:["Valencia","Alicante"],w_eco:35,w_near:40,w_life:15,w_dem:10,plan:true,horizon:3,perm:2,planTarget:0,m2:60,house:"piso",usePab:true,pabCost:80,visits:3,ekm:0.20,tBal:120,tCan:240,tCeu:180,base:700,pref:"5",incCIS:true,sortBy:"score",pins:[],excl:[],rent:{}};
+const DEF={origin:1,lat:39.4699,lon:-0.3763,home:["Valencia","Alicante"],w_eco:35,w_near:40,w_life:15,w_dem:10,plan:true,horizon:3,perm:2,planTarget:0,m2:60,house:"piso",usePab:true,pabCost:80,visits:3,ekm:0.20,tBal:120,tCan:240,tCeu:180,base:700,pref:"5",incCIS:true,sortBy:"score",pins:[],excl:[],rent:{}};
 let S;
 function load(){try{const s=JSON.parse(localStorage.getItem("oep26")||"null");S=Object.assign(structuredClone(DEF),s||{});}catch(e){S=structuredClone(DEF);}}
 function save(){try{localStorage.setItem("oep26",JSON.stringify(S));}catch(e){}}
