@@ -6,6 +6,8 @@ horario y un plan a 3 años hasta volver a casa por concurso.
 
 **Web:** https://marteyo.github.io/destinos-oep2026/
 
+[![Captura de la web: los tres primeros centros, el mapa con tu lista y los parámetros](docs/captura.png)](https://marteyo.github.io/destinos-oep2026/)
+
 ## Qué hace
 
 ### Ranking automático
