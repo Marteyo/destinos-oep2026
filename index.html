@@ -70,6 +70,11 @@ th.l,td.l{text-align:left}
 td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:middle}
 td.num{font-family:var(--f-mono);font-size:13px}
 tr.main{cursor:pointer}
+tr.main[draggable=true]{cursor:grab}
+tr.main.dragging td{opacity:.4}
+tr.main.dropt td{box-shadow:inset 0 2px 0 var(--accent)}
+tr.main.dropb td{box-shadow:inset 0 -2px 0 var(--accent)}
+.act button:disabled{opacity:.3;cursor:default}
 tr.main:hover td{background:var(--chip)}
 tr.excl td{opacity:.45}
 tr.home td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
@@ -222,10 +227,10 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--f-mono);font-size:12
           <option value="bal">Por dinero que te queda</option>
           <option value="h">Por tiempo a casa</option>
         </select>
-        <button type="button" class="btn" id="clearManual">Quitar fijados y descartes</button>
+        <button type="button" class="btn" id="pinAll" title="Fija todos los centros en el orden actual para moverlos a mano">Fijar todo el orden</button><button type="button" class="btn" id="clearManual">Quitar fijados y descartes</button>
       </div>
     </div>
-    <p class="hint" style="margin-bottom:10px">Pulsa una fila para ver el desglose y corregir el alquiler. ★ fija un centro arriba en el orden en que los marques; ✕ lo manda al final.</p>
+    <p class="hint" style="margin-bottom:10px">Pulsa una fila para ver el desglose y corregir el alquiler. ★ fija un centro arriba en el orden en que los marques; ✕ lo manda al final. Para mover un centro a otro puesto, arrástralo o usa ↑ ↓ en los fijados: todo lo que quede por encima de él se fija también.</p>
     <div class="checks colpick" id="colPick" role="group" aria-label="Columnas visibles"><span>Columnas:</span></div>
     <div class="tablewrap"><table id="tbl"></table></div>
   </section>
@@ -526,7 +531,7 @@ function render(){
     const pinned=S.pins.includes(c.cod),ex=S.excl.includes(c.cod);
     const chips=(c.atHome?'<span class="chip home">en casa</span>':"")+(c.zone!=="pen"?`<span class="chip isl">${ZONE_NAME[c.zone]}</span>`:"")+(pinned?'<span class="chip pin">fijado</span>':"")+(c.salEst?'<span class="chip">sueldo estimado</span>':"");
     const sch=SCH[c.sch];
-    const main=`<tr class="main${ex?" excl":""}${c.atHome?" home":""}" data-cod="${c.cod}" tabindex="0" aria-expanded="${open===c.cod}">
+    const main=`<tr class="main${ex?" excl":""}${c.atHome?" home":""}" data-cod="${c.cod}" draggable="${!ex}" tabindex="0" aria-expanded="${open===c.cod}">
       <td class="l ord">${i+1}</td>
       <td class="l"><span class="cn">${c.name}${chips}<small>${c.prov} · COD ${c.cod} · cat. ${c.cat}${c.cells?` · ${c.cells} celdas`:""}</small></span></td>
       <td class="num">${c.km!=null?(c.realRoute?"":"≈")+Math.round(c.km)+" km<br>":""}<span style="color:var(--muted)">${c.zone!=="pen"?"≈":""}${fmtH(c.h)}</span></td>
@@ -539,7 +544,7 @@ function render(){
       <td class="sched">${sch[0]}<br><span class="r">${sch[1]}</span></td>
       <td class="l">${c.ant==null?'<span style="color:var(--muted)">—</span>':`<span class="dem" title="${ANT[c.ant]}">${[0,1,2,3].map(k=>`<i class="${k<=c.ant?"on":""}"></i>`).join("")}</span>`}</td>
       <td class="l num"><span class="bar"><i style="width:${c.score.toFixed(0)}%"></i></span>${c.score.toFixed(0)}</td>
-      <td><div class="act"><button type="button" data-pin="${c.cod}" title="${pinned?"Quitar de fijados":"Fijar arriba"}" aria-label="Fijar">${pinned?"☆":"★"}</button><button type="button" data-ex="${c.cod}" title="${ex?"Recuperar":"Mandar al final"}" aria-label="Descartar">${ex?"↺":"✕"}</button></div></td></tr>`;
+      <td><div class="act">${pinned?`<button type="button" data-mv="${c.cod}" data-d="-1" title="Subir un puesto" aria-label="Subir" ${i===0?"disabled":""}>↑</button><button type="button" data-mv="${c.cod}" data-d="1" title="Bajar un puesto" aria-label="Bajar" ${i>=order.length-1-S.excl.length?"disabled":""}>↓</button>`:""}<button type="button" data-pin="${c.cod}" title="${pinned?"Quitar de fijados":"Fijar arriba"}" aria-label="Fijar">${pinned?"☆":"★"}</button><button type="button" data-ex="${c.cod}" title="${ex?"Recuperar":"Mandar al final"}" aria-label="Descartar">${ex?"↺":"✕"}</button></div></td></tr>`;
     const det=open===c.cod?`<tr class="det"><td colspan="13"><div class="detgrid">
       <div><h3>Desglose mensual</h3><div class="brk">
         <span>Sueldo neto V1${c.salEst?" (estimado)":""}</span><span>${eur2(c.sal2)}</span>
@@ -574,7 +579,7 @@ function render(){
   const ax=[...order,SSCC];
   $("anexo").innerHTML=`<div style="font-weight:600"><span>Ord.</span><span>Centro</span><span>COD</span></div>`+ax.map((c,i)=>`<div${c.sscc?' style="color:var(--muted)" title="No es un centro penitenciario: se añade al final para completar las 81 líneas del Anexo XI"':""}><span>${i+1}</span><span>${c.name}</span><span>${c.cod}</span></div>`).join("");
   $("tsv").value="Orden\tCentro Penitenciario\tCOD\n"+ax.map((c,i)=>`${i+1}\t${c.name}\t${c.cod}`).join("\n");
-  lastOrder=ax;
+  lastOrder=ax;curOrder=order;
   // controles del plan (dependen de las provincias de casa)
   $("planTitle").textContent=`Plan a ${S.horizon} ${S.horizon===1?"año":"años"}`;
   $("planTarget").innerHTML=`<option value="0">Automática${PLAN.tgt&&!PLAN.homeCs.some(c=>c.cod===S.planTarget)?`: ${PLAN.tgt.name}`:""}</option>`+PLAN.homeCs.map(c=>`<option value="${c.cod}">${c.name} · ${ANT[c.ant??0]}</option>`).join("");
@@ -684,7 +689,10 @@ function buildAnexoPDF(order){
   }
   return doc.output("arraybuffer");
 }
-let lastOrder=[];
+let lastOrder=[],curOrder=[];
+function moveTo(cod,idx){const arr=curOrder.filter(c=>!S.excl.includes(c.cod)&&c.cod!==cod).map(c=>c.cod);idx=Math.max(0,Math.min(arr.length,idx));
+  const keep=S.pins.filter(v=>v!==cod).length+1;arr.splice(idx,0,cod);S.pins=arr.slice(0,Math.max(idx+1,keep));S.excl=S.excl.filter(v=>v!==cod);update();
+  requestAnimationFrame(()=>{const b=document.querySelector(`tr.main[data-cod="${cod}"] [data-mv]`)||document.querySelector(`tr.main[data-cod="${cod}"]`);b&&b.focus({preventScroll:false});});}
 const SSCC={cod:69,name:"Servicios Centrales (Madrid)",sscc:true};
 function notes(order){
   const homeC=order.filter(c=>c.atHome&&!c.cis);
@@ -728,9 +736,19 @@ function initControls(){
   for(const [n,lab] of COLS){const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.dataset.col=n;i.checked=!(S.hideCols||[]).includes(n);
     i.onchange=()=>{const h=new Set(S.hideCols||[]);i.checked?h.delete(n):h.add(n);S.hideCols=[...h].sort((a,b)=>a-b);update();};
     l.append(i," "+lab);$("colPick").append(l);}
+  $("pinAll").onclick=()=>{S.pins=curOrder.filter(c=>!S.excl.includes(c.cod)).map(c=>c.cod);update();toast("Orden fijado. Ahora puedes moverlo a mano.");};
+  let dragCod=null;const clearDrop=()=>document.querySelectorAll("#tbl tr.dropt,#tbl tr.dropb").forEach(r=>r.classList.remove("dropt","dropb"));
+  $("tbl").addEventListener("dragstart",e=>{const tr=e.target.closest("tr.main");if(!tr)return;dragCod=+tr.dataset.cod;tr.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",String(dragCod));}catch(_){}});
+  $("tbl").addEventListener("dragend",()=>{dragCod=null;clearDrop();document.querySelectorAll("#tbl tr.dragging").forEach(r=>r.classList.remove("dragging"));});
+  const dropPos=(e,tr)=>{const r=tr.getBoundingClientRect();return e.clientY>r.top+r.height/2;};
+  $("tbl").addEventListener("dragover",e=>{if(dragCod==null)return;const tr=e.target.closest("tr.main");if(!tr||tr.classList.contains("excl"))return;e.preventDefault();clearDrop();if(+tr.dataset.cod!==dragCod)tr.classList.add(dropPos(e,tr)?"dropb":"dropt");});
+  $("tbl").addEventListener("drop",e=>{const tr=e.target.closest("tr.main");if(dragCod==null||!tr||tr.classList.contains("excl"))return;e.preventDefault();const k=dragCod,t=+tr.dataset.cod;dragCod=null;clearDrop();if(k===t)return;
+    const arr=curOrder.filter(c=>!S.excl.includes(c.cod)&&c.cod!==k).map(c=>c.cod);moveTo(k,arr.indexOf(t)+(dropPos(e,tr)?1:0));});
   $("clearManual").onclick=()=>{S.pins=[];S.excl=[];update();};
   $("copy").onclick=()=>{const t=$("tsv").value;navigator.clipboard.writeText(t).then(()=>toast("Copiado. Pégalo en Excel o en el PDF.")).catch(()=>{$("tsv").hidden=false;$("tsv").select();toast("Selecciona y copia el texto de abajo.");});};
   $("tbl").addEventListener("click",e=>{
+    const mv=e.target.closest("[data-mv]");
+    if(mv){const k=+mv.dataset.mv,i=curOrder.findIndex(c=>c.cod===k);moveTo(k,i+(+mv.dataset.d));return;}
     const p=e.target.closest("[data-pin]"),x=e.target.closest("[data-ex]");
     if(p){const k=+p.dataset.pin;S.pins=S.pins.includes(k)?S.pins.filter(v=>v!==k):[...S.pins,k];S.excl=S.excl.filter(v=>v!==k);update();return;}
     if(x){const k=+x.dataset.ex;S.excl=S.excl.includes(k)?S.excl.filter(v=>v!==k):[...S.excl,k];S.pins=S.pins.filter(v=>v!==k);update();return;}
