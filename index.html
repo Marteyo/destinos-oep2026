@@ -1,0 +1,764 @@
+<meta charset="utf-8">
+<title>Destinos OEP 2026</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: panel de parámetros fijo a la izquierda + ranking a la derecha; en móvil se apilan */
+:root{
+  --bg:#f3f5f4; --panel:#ffffff; --ink:#18211f; --muted:#5b6965; --line:#d9e0dd;
+  --accent:#0f6b5c; --accent-soft:#dcefe9; --warm:#b5651d; --warm-soft:#f6e7d6;
+  --good:#1f7a3f; --bad:#b3362b; --mid:#8a6d12; --chip:#eef2f0;
+  --f-display:"Archivo",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#111715; --panel:#18201e; --ink:#e4ebe8; --muted:#94a49f; --line:#2b3633;
+  --accent:#4cc3a8; --accent-soft:#163a33; --warm:#e3a160; --warm-soft:#3a2a1a;
+  --good:#5fcf87; --bad:#f07b6f; --mid:#d8b94a; --chip:#222c29; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111715; --panel:#18201e; --ink:#e4ebe8; --muted:#94a49f; --line:#2b3633;
+  --accent:#4cc3a8; --accent-soft:#163a33; --warm:#e3a160; --warm-soft:#3a2a1a;
+  --good:#5fcf87; --bad:#f07b6f; --mid:#d8b94a; --chip:#222c29; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.45}
+.wrap{max-width:1440px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(24px,3.2vw,34px);letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin:4px 0 0;max-width:70ch}
+h2{font-family:var(--f-display);font-size:17px;font-weight:700;margin:0}
+h3{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}}
+aside.params{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:18px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);overflow:auto}
+@media (max-width:960px){aside.params{position:static;max-height:none}}
+.grp{display:flex;flex-direction:column;gap:8px}
+label.f{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--muted)}
+label.f>span b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+input[type=number],input[type=text],select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%;box-sizing:border-box}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;background:var(--chip);border-radius:999px;padding:3px 10px 3px 6px;cursor:pointer}
+.checks input{accent-color:var(--accent);margin:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.seg button{flex:1;font:inherit;font-size:12.5px;border:0;background:transparent;color:var(--muted);padding:6px 4px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+:root[data-theme="dark"] .seg button[aria-pressed=true]{color:#06231d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button[aria-pressed=true]{color:#06231d}}
+.hint{font-size:12px;color:var(--muted);margin:0}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{display:flex;flex-direction:column;gap:20px;min-width:0}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.podium{grid-template-columns:minmax(0,1fr)}}
+.pod{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pod .n{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.pod .t{font-family:var(--f-display);font-weight:700;font-size:16px}
+.pod .kv{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted)}
+.pod .kv b{color:var(--ink);font-family:var(--f-mono);font-weight:500}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.tablewrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
+table{border-collapse:collapse;width:100%;min-width:1040px;font-variant-numeric:tabular-nums}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;text-align:right;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th.l,td.l{text-align:left}
+td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:middle}
+td.num{font-family:var(--f-mono);font-size:13px}
+tr.main{cursor:pointer}
+tr.main:hover td{background:var(--chip)}
+tr.excl td{opacity:.45}
+tr.home td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.ord{font-family:var(--f-mono);color:var(--muted);width:28px}
+.cn{font-weight:600}
+.cn small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.chip{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--chip);color:var(--muted);margin-left:4px;font-weight:500}
+.chip.home{background:var(--accent-soft);color:var(--accent)}
+.chip.isl{background:var(--warm-soft);color:var(--warm)}
+.chip.pin{background:var(--accent);color:#fff}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.dem{display:inline-flex;gap:2px;vertical-align:middle}
+.dem i{width:7px;height:12px;border-radius:2px;background:var(--line)}
+.dem i.on{background:var(--warm)}
+.sched{font-family:var(--f-mono);font-size:11.5px;line-height:1.2;text-align:left}
+.sched .r{color:var(--good)}
+.bar{display:inline-block;width:64px;height:7px;background:var(--chip);border-radius:4px;overflow:hidden;vertical-align:middle;margin-right:6px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.act{display:flex;gap:4px;justify-content:flex-end}
+.act button{font:inherit;font-size:12px;width:26px;height:26px;border-radius:5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;padding:0}
+tr.det td{background:var(--bg);white-space:normal;text-align:left;padding:14px 16px}
+.detgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 24px}
+.brk{display:grid;grid-template-columns:1fr auto;gap:3px 16px;font-size:13px}
+.brk span:nth-child(even){font-family:var(--f-mono);text-align:right}
+.brk .tot{border-top:1px solid var(--line);padding-top:4px;font-weight:600}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--muted);font-family:var(--f-body);font-size:11px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.map svg{width:100%;height:auto;display:block}
+.map .land{fill:var(--chip);stroke:var(--line);stroke-width:1.2;stroke-linejoin:round}
+.map .ghost{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+.map .inset{fill:none;stroke:var(--line);stroke-width:1}
+.map text{font-family:var(--f-body);font-size:11px;fill:var(--muted)}
+.map .rk{font-family:var(--f-mono);font-size:10px;font-weight:500;fill:var(--bg);pointer-events:none}
+.map .dot{cursor:pointer;stroke:var(--panel);stroke-width:1.5}
+.map .dot:hover,.map .dot:focus{stroke:var(--ink);outline:none}
+.map .route{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:4 4;opacity:.7}
+.ramp{display:inline-block;width:90px;height:9px;border-radius:5px;vertical-align:-1px;margin:0 6px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,var(--line)),var(--accent))}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+@media (max-width:1100px){.two{grid-template-columns:minmax(0,1fr)}}
+.anexo{columns:2;column-gap:24px;font-size:12.5px;font-variant-numeric:tabular-nums}
+@media (max-width:520px){.anexo{columns:1}}
+.anexo div{display:grid;grid-template-columns:28px 1fr 32px;gap:6px;padding:2px 0;border-bottom:1px dotted var(--line);break-inside:avoid}
+.anexo div span:first-child,.anexo div span:last-child{font-family:var(--f-mono);color:var(--muted)}
+.anexo div span:last-child{text-align:right}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.note{border-left:3px solid var(--accent);padding:2px 0 2px 12px}
+.note b{display:block;font-family:var(--f-display);margin-bottom:2px}
+.note p{margin:0;color:var(--muted);font-size:13px}
+textarea{width:100%;box-sizing:border-box;font-family:var(--f-mono);font-size:12px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px;min-height:90px}
+.toast{font-size:12px;color:var(--accent)}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .25s}}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div>
+    <h1>Destinos <span>OEP 2026</span></h1>
+    <p class="sub">Ordena los 80 centros del Anexo X según lo que te cuesta vivir allí, lo lejos que quedan de casa y cómo se trabaja en cada uno. El resultado sale listo para copiar en el Anexo XI.</p>
+  </div>
+  <p class="hint" id="originLabel"></p>
+</header>
+
+<div class="layout">
+<aside class="params" aria-label="Parámetros">
+  <div class="grp">
+    <h3>Tu casa</h3>
+    <label class="f"><span>Ubicación de origen</span>
+      <select id="origin"></select></label>
+    <div class="row2" id="customLL" hidden>
+      <label class="f"><span>Latitud</span><input type="number" id="lat" step="0.0001"></label>
+      <label class="f"><span>Longitud</span><input type="number" id="lon" step="0.0001"></label>
+    </div>
+    <label class="f"><span>Provincias donde no necesitas alquilar</span></label>
+    <div class="checks" id="homeProv"></div>
+    <p class="hint">Fuera de estas provincias se suma alquiler y viajes a casa. Dentro, se calcula el coche diario.</p>
+  </div>
+
+  <div class="grp">
+    <h3>Peso de cada criterio</h3>
+    <label class="f"><span>Dinero que te queda al mes <b id="w_eco_v"></b></span><input type="range" id="w_eco" min="0" max="100"></label>
+    <label class="f"><span>Cercanía a casa <b id="w_near_v"></b></span><input type="range" id="w_near" min="0" max="100"></label>
+    <label class="f"><span>Condiciones (horario, pabellón, transporte) <b id="w_life_v"></b></span><input type="range" id="w_life" min="0" max="100"></label>
+    <label class="f"><span>Plaza muy pedida en concurso <b id="w_dem_v"></b></span><input type="range" id="w_dem" min="0" max="100"></label>
+  </div>
+
+  <div class="grp">
+    <h3 id="planTitle">Plan a 3 años</h3>
+    <div class="checks"><label><input type="checkbox" id="plan"> Valorar cada destino contando la vuelta a casa por concurso</label></div>
+    <label class="f"><span>Horizonte del plan <b id="horizon_v"></b></span><input type="range" id="horizon" min="1" max="6" step="1"></label>
+    <label class="f"><span>Permanencia mínima antes de concursar <b id="perm_v"></b></span><input type="range" id="perm" min="1" max="4" step="0.5"></label>
+    <label class="f"><span>Plaza de casa a la que quieres volver</span><select id="planTarget"></select></label>
+    <p class="hint" id="planHint"></p>
+  </div>
+
+  <div class="grp">
+    <h3>Vivienda</h3>
+    <div class="seg" role="group" aria-label="Tipo de vivienda">
+      <button type="button" data-house="piso">Piso solo</button>
+      <button type="button" data-house="hab">Habitación</button>
+    </div>
+    <label class="f"><span>Superficie del piso <b id="m2_v"></b></span><input type="range" id="m2" min="35" max="100" step="5"></label>
+    <div class="checks"><label><input type="checkbox" id="usePab"> Usar pabellón si el centro tiene</label></div>
+    <label class="f"><span>Coste del pabellón <b id="pabCost_v"></b></span><input type="range" id="pabCost" min="0" max="300" step="10"></label>
+  </div>
+
+  <div class="grp">
+    <h3>Desplazamientos</h3>
+    <label class="f"><span>Viajes a casa al mes (si alquilas) <b id="visits_v"></b></span><input type="range" id="visits" min="0" max="5" step="1"></label>
+    <label class="f"><span>Coste por km en coche <b id="ekm_v"></b></span><input type="range" id="ekm" min="0.08" max="0.35" step="0.01"></label>
+    <div class="row2">
+      <label class="f"><span>Ida y vuelta Baleares</span><input type="number" id="tBal" step="10"></label>
+      <label class="f"><span>Ida y vuelta Canarias</span><input type="number" id="tCan" step="10"></label>
+    </div>
+    <label class="f"><span>Ida y vuelta Ceuta / Melilla</span><input type="number" id="tCeu" step="10"></label>
+  </div>
+
+  <div class="grp">
+    <h3>Gastos y horario</h3>
+    <label class="f"><span>Gastos de vida base, sin alquiler <b id="base_v"></b></span><input type="range" id="base" min="300" max="1400" step="25"></label>
+    <label class="f"><span>Horario preferido</span>
+      <select id="pref">
+        <option value="5">Cinco libranzas seguidas (MT-MT-N o T-MT-MN)</option>
+        <option value="0">Me da igual</option>
+      </select></label>
+    <div class="checks"><label><input type="checkbox" id="incCIS"> Incluir los 13 CIS (sin sueldo publicado)</label></div>
+  </div>
+  <button type="button" class="btn" id="reset">Volver a los valores por defecto</button>
+</aside>
+
+<main>
+  <section class="podium" id="podium" aria-label="Tres primeros"></section>
+
+  <section class="card map">
+    <div class="cardhead">
+      <h2>Mapa de centros</h2>
+      <div class="tools"><label class="hint" for="mapLines" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="mapLines" checked style="accent-color:var(--accent);margin:0"> Rutas a tus 5 primeros</label></div>
+    </div>
+    <div id="map"></div>
+    <div class="legend" id="mapLegend"></div>
+  </section>
+
+  <section class="card" id="tableCard">
+    <div class="cardhead">
+      <h2>Tu orden de preferencia</h2>
+      <div class="tools">
+        <select id="sortBy" aria-label="Ordenar por">
+          <option value="score">Por puntuación</option>
+          <option value="bal">Por dinero que te queda</option>
+          <option value="h">Por tiempo a casa</option>
+        </select>
+        <button type="button" class="btn" id="clearManual">Quitar fijados y descartes</button>
+      </div>
+    </div>
+    <p class="hint" style="margin-bottom:10px">Pulsa una fila para ver el desglose y corregir el alquiler. ★ fija un centro arriba en el orden en que los marques; ✕ lo manda al final.</p>
+    <div class="tablewrap"><table id="tbl"></table></div>
+  </section>
+
+  <div class="two">
+    <section class="card chart">
+      <div class="cardhead"><h2>Dinero frente a distancia</h2></div>
+      <div id="scatter"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="card">
+      <div class="cardhead">
+        <h2>Anexo XI</h2>
+        <div class="tools"><button type="button" class="btn pri" id="pdf" hidden>Descargar PDF</button><button type="button" class="btn" id="copy">Copiar como tabla</button><span class="toast" id="toast"></span></div>
+      </div>
+      <div class="anexo" id="anexo"></div>
+      <textarea id="tsv" aria-label="Texto para copiar" hidden readonly></textarea>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="cardhead"><h2>A tener en cuenta</h2></div>
+    <div class="notes" id="notes"></div>
+  </section>
+  <p class="hint">Sueldo neto V1, horarios, transporte, pabellón y antigüedad: infografía OEP 2026. Códigos: Anexo X. Categorías y pueblos cercanos: Guía de Centros CSIF (enero 2026). Alquiler: precio medio en €/m² del municipio de referencia de cada centro × la superficie que elijas. Norte, centro y Castellón: Idealista, octubre de 2026. Sur, Murcia, Valencia, Alicante, islas, Ceuta y Melilla: Fotocasa, noviembre de 2026. Las dos fuentes miden precios de anuncios, no contratos firmados. Índice de coste de vida sin alquiler: estimación propia. Distancia y tiempo en coche: rutas reales calculadas con OSRM sobre OpenStreetMap desde cada origen de la lista, sin contar tráfico ni paradas. Con coordenadas propias se estiman como 1,22 × la línea recta a 90 km/h (marcadas con ≈). Islas, Ceuta y Melilla: tiempo puerta a puerta estimado.</p>
+</main>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+// [cod, nombre, provincia, zona, lat, lon, celdas, horario, transporte, pabellón, sueldo, antig(0<3,1:3-6,2:6-9,3:>9), categoría, alquiler €/mes, índice coste vida, cerca de]
+// horario: 1 = MT-MT-N / L-L-L-L-L · 2 = T-MT-MN / L-L-L-L-L · 3 = MT-L-MT-N / L-L-L-L · 4 = CIS
+const RAW=[
+[57,"Teixeiro (Curtis)","A Coruña","pen",43.123,-8.035,1008,3,1,0,2052.97,2,"A",600,96,"A Coruña 54 km · Teixeiro 7 km"],
+[54,"Lugo-Bonxe","Lugo","pen",43.080,-7.620,283,1,1,1,1894.46,3,"C",480,95,"Lugo 17 km"],
+[55,"Lugo-Monterroso","Lugo","pen",42.790,-7.840,328,2,1,1,1894.46,3,"C",430,94,"Lugo 35 km · Monterroso 6 km"],
+[56,"Ourense (Pereiro de Aguiar)","Ourense","pen",42.340,-7.800,243,1,1,0,1894.46,3,"C",480,95,"Ourense 14 km"],
+[52,"A Lama","Pontevedra","pen",42.400,-8.450,976,3,1,0,2052.97,2,"A",580,97,"Pontevedra 25 km · Vigo 53 km"],
+[74,"Pamplona I","Navarra","pen",42.800,-1.670,504,2,0,0,2052.97,0,"A",820,104,"Pamplona 5,5 km"],
+[75,"Alicante Cumplimiento (Fontcalent)","Alicante","pen",38.370,-0.550,453,1,1,1,2052.97,0,"A",850,98,"Alicante 8 km"],
+[76,"Alicante II (Villena)","Alicante","pen",38.680,-0.950,723,1,1,1,2052.97,0,"A",550,96,"Villena 14 km"],
+[77,"Castellón I","Castellón","pen",40.000,-0.090,446,1,1,1,2033.24,0,"B",650,97,"Castellón 5 km"],
+[78,"Castellón II (Albocàsser)","Castellón","pen",40.330,0.000,1008,1,1,1,2052.97,0,"A",500,95,"Albocàsser 4 km · Castellón 57 km"],
+[81,"Valencia (Picassent)","Valencia","pen",39.350,-0.480,1329,1,1,1,2052.97,0,"A",800,99,"Picassent 7 km · Valencia 22 km"],
+[80,"Psiquiátrico Penitenciario de Alicante","Alicante","pen",38.370,-0.550,324,1,1,1,2033.24,3,"B",850,98,"Alicante 8 km"],
+[14,"Psiquiátrico Penitenciario de Sevilla","Sevilla","pen",37.400,-5.900,200,1,1,1,2033.24,0,"B",780,98,"Sevilla 15 km"],
+[49,"Ceuta","Ceuta","ceu",35.880,-5.330,648,2,1,0,2536.17,3,"B",750,102,"Ceuta 5 km · puerto 7 km"],
+[50,"Badajoz","Badajoz","pen",38.840,-6.930,497,1,1,1,2033.24,0,"B",560,92,"Badajoz 7 km"],
+[51,"Cáceres","Cáceres","pen",39.450,-6.390,301,1,0,1,2033.24,0,"B",560,92,"Cáceres 7 km"],
+[58,"Logroño","La Rioja","pen",42.440,-2.470,283,1,1,1,2034.46,0,"C",620,99,"Logroño 5 km"],
+[64,"Madrid I Mujeres (Alcalá)","Madrid","pen",40.520,-3.340,385,1,1,1,2033.24,2,"B",950,108,"Alcalá de Henares 7 km"],
+[62,"Madrid II (Alcalá-Meco)","Madrid","pen",40.520,-3.340,522,1,1,1,2052.97,0,"A",950,108,"Alcalá de Henares 7 km"],
+[63,"Madrid III (Valdemoro)","Madrid","pen",40.170,-3.620,985,1,1,0,2052.97,0,"A",950,108,"Valdemoro 13 km"],
+[65,"Madrid IV (Navalcarnero)","Madrid","pen",40.300,-3.970,750,1,1,0,2052.97,0,"A",880,108,"Navalcarnero 6 km"],
+[66,"Madrid V (Soto del Real)","Madrid","pen",40.740,-3.770,1008,1,1,0,2052.97,0,"A",980,108,"Soto del Real 6 km"],
+[67,"Madrid VI (Aranjuez)","Madrid","pen",40.020,-3.650,936,1,1,0,2052.97,0,"A",800,106,"Aranjuez 15 km"],
+[68,"Madrid VII (Estremera)","Madrid","pen",40.170,-3.100,1008,1,1,0,2052.97,0,"A",750,105,"Estremera 9 km · Madrid 75 km"],
+[70,"Melilla","Melilla","ceu",35.290,-2.950,138,2,0,0,2397.40,3,"C",750,102,"Melilla 2 km"],
+[72,"Murcia I","Murcia","pen",37.920,-1.170,299,3,1,1,2033.24,1,"B",650,95,"Murcia 12 km"],
+[73,"Murcia II (Campos del Río)","Murcia","pen",38.050,-1.330,1008,1,1,1,2052.97,0,"A",550,94,"Murcia 29 km · Campos del Río 9 km"],
+[35,"Albacete","Albacete","pen",38.950,-1.810,90,1,1,1,1894.46,0,"C",560,93,"Albacete 7 km"],
+[36,"Alcázar de San Juan","Ciudad Real","pen",39.390,-3.210,55,1,0,1,1894.46,1,"C",450,92,"Alcázar 1 km"],
+[38,"Herrera de la Mancha","Ciudad Real","pen",39.080,-3.300,260,1,1,1,2033.24,0,"B",420,92,"Manzanares 13 km"],
+[37,"Cuenca","Cuenca","pen",40.060,-2.170,60,2,1,1,1894.46,0,"C",520,93,"Cuenca 5 km · AVE 10 km"],
+[39,"Ocaña I","Toledo","pen",39.960,-3.500,336,2,1,1,2033.24,0,"B",560,95,"Aranjuez 16 km"],
+[40,"Ocaña II","Toledo","pen",39.960,-3.500,349,2,1,1,2033.24,0,"B",560,95,"Aranjuez 16 km"],
+[41,"Ávila (Brieva)","Ávila","pen",40.620,-4.650,162,2,1,1,1894.46,0,"C",520,94,"Ávila 7 km"],
+[42,"Burgos","Burgos","pen",42.350,-3.680,209,2,0,1,2033.24,0,"B",620,98,"Burgos 7,5 km"],
+[44,"León (Mansilla de las Mulas)","León","pen",42.470,-5.380,1008,3,1,0,2052.97,1,"A",520,95,"León 27 km · Mansilla 6 km"],
+[43,"La Moraleja (Dueñas)","Palencia","pen",41.840,-4.530,1007,1,1,0,2052.97,0,"A",560,95,"Palencia 25 km · Valladolid 30 km"],
+[47,"Topas","Salamanca","pen",41.180,-5.620,1008,1,1,0,2052.97,0,"A",600,95,"Salamanca 30 km"],
+[45,"Segovia","Segovia","pen",40.920,-4.060,344,1,1,0,2033.24,0,"B",680,98,"Segovia 8 km · AVE 10 km"],
+[46,"Soria","Soria","pen",41.770,-2.490,684,1,1,0,2033.24,0,"B",520,95,"Soria 5,5 km"],
+[48,"Valladolid (Villanubla)","Valladolid","pen",41.710,-4.840,440,1,1,1,2033.24,0,"B",650,97,"Valladolid 17 km"],
+[21,"Teruel","Teruel","pen",40.350,-1.100,49,2,0,0,1894.46,0,"C",480,93,"Teruel 2 km"],
+[20,"Daroca","Zaragoza","pen",41.110,-1.410,298,2,1,1,2033.24,0,"B",450,95,"Daroca 5 km · Zaragoza 83 km"],
+[22,"Zuera","Zaragoza","pen",41.850,-0.820,1008,1,1,1,2052.97,0,"A",650,99,"Zuera 18 km · Zaragoza 45 km"],
+[23,"Asturias (Villabona)","Asturias","pen",43.470,-5.870,775,3,1,0,2052.97,0,"A",650,100,"Oviedo 18 km"],
+[26,"Mallorca","Baleares","bal",39.600,2.660,1008,1,0,0,2113.47,0,"A",1300,112,"Palma 7 km"],
+[25,"Ibiza","Baleares","bal",38.920,1.430,52,1,1,1,1970.68,0,"C",1650,118,"Ibiza 3 km"],
+[27,"Menorca","Baleares","bal",39.880,4.250,92,1,0,0,1970.68,0,"C",1000,110,"Mahón 3 km"],
+[30,"Las Palmas I","Las Palmas","can",28.080,-15.450,606,1,1,1,2161.65,0,"A",950,97,"Las Palmas GC 14 km"],
+[31,"Las Palmas II","Las Palmas","can",27.820,-15.470,1008,1,1,1,2161.65,0,"A",850,97,"Las Palmas GC 41 km"],
+[28,"Arrecife","Las Palmas","can",29.000,-13.530,262,1,1,0,2337.67,0,"B",900,98,"Arrecife 7 km"],
+[33,"Tenerife II","S.C. Tenerife","can",28.430,-16.350,771,1,1,0,2161.65,0,"A",900,97,"Santa Cruz 15 km"],
+[32,"Santa Cruz de La Palma","S.C. Tenerife","can",28.680,-17.770,60,1,0,0,2198.90,1,"C",600,96,"Santa Cruz de La Palma 1 km"],
+[34,"El Dueso (Santoña)","Cantabria","pen",43.450,-3.450,336,1,1,0,2033.24,1,"B",700,100,"Santoña 3 km · Santander 45 km"],
+[3,"Almería Cumplimiento","Almería","pen",36.870,-2.360,478,1,1,1,2052.97,2,"A",650,95,"Almería 16 km"],
+[15,"Puerto de Santa María I","Cádiz","pen",36.620,-6.180,458,1,1,1,2052.97,2,"A",700,97,"El Puerto 10 km"],
+[16,"Puerto de Santa María II","Cádiz","pen",36.620,-6.180,317,1,1,1,2052.97,2,"A",700,97,"El Puerto 10 km"],
+[17,"Puerto de Santa María III","Cádiz","pen",36.620,-6.180,1008,1,1,1,2052.97,1,"A",700,97,"El Puerto 10 km"],
+[2,"Algeciras","Cádiz","pen",36.150,-5.470,1008,1,1,1,2052.97,0,"A",650,96,"Algeciras 3 km"],
+[9,"Córdoba","Córdoba","pen",37.930,-4.680,936,1,1,0,2052.97,0,"A",600,95,"Córdoba 14 km"],
+[1,"Albolote","Granada","pen",37.300,-3.670,1008,1,1,0,2052.97,1,"A",650,96,"Granada 27 km"],
+[10,"Huelva","Huelva","pen",37.280,-6.930,1008,1,1,0,2052.97,0,"A",580,95,"Huelva 13 km"],
+[11,"Jaén","Jaén","pen",37.700,-3.820,385,1,1,0,2052.97,2,"B",500,92,"Jaén 10 km"],
+[12,"Málaga (Alhaurín de la Torre)","Málaga","pen",36.650,-4.530,752,1,1,0,2052.97,1,"A",1050,103,"Alhaurín 4 km · Málaga 20 km"],
+[13,"Málaga II (Archidona)","Málaga","pen",37.070,-4.370,1008,1,1,0,2052.97,1,"A",600,97,"Archidona 6 km · Antequera 20 km"],
+[18,"Sevilla I","Sevilla","pen",37.400,-5.890,778,1,1,0,2052.97,1,"A",780,98,"Sevilla 15 km"],
+[19,"Sevilla II (Morón)","Sevilla","pen",37.150,-5.500,1008,1,1,0,2052.97,0,"A",550,95,"Morón 9 km · Sevilla 69 km"],
+// CIS (no aparecen en la infografía: sueldo, transporte y antigüedad sin datos)
+[53,"CIS Carmela Arias (A Coruña)","A Coruña","pen",43.360,-8.410,null,4,null,null,null,null,"C",750,97,"A Coruña 3 km"],
+[4,"CIS David Beltrán (Huelva)","Huelva","pen",37.270,-6.940,null,4,null,null,null,null,"C",580,95,"Huelva 4 km"],
+[5,"CIS Evaristo Martín Nieto (Málaga)","Málaga","pen",36.700,-4.470,null,4,null,null,null,null,"C",1050,103,"Málaga 10 km"],
+[71,"CIS Guillermo Miranda (Murcia)","Murcia","pen",37.920,-1.170,null,4,null,null,null,null,"C",650,95,"Murcia 12 km"],
+[24,"CIS Joaquín Ruiz-Giménez (Mallorca)","Baleares","bal",39.550,2.700,null,4,null,null,null,null,"C",1300,112,"Palma 6 km"],
+[59,"CIS Josefina Aldecoa (Navalcarnero)","Madrid","pen",40.300,-3.970,null,4,null,null,null,null,"C",880,108,"Navalcarnero 6 km"],
+[6,"CIS Luis Jiménez de Asúa (Sevilla)","Sevilla","pen",37.400,-5.900,null,4,null,null,null,null,"C",780,98,"Sevilla 15 km"],
+[7,"CIS Manuel Montesinos (Algeciras)","Cádiz","pen",36.150,-5.470,null,4,null,null,null,null,"C",650,96,"Algeciras 3 km"],
+[8,"CIS Matilde Cantos (Granada)","Granada","pen",37.180,-3.620,null,4,null,null,null,null,"C",700,96,"Granada 2,5 km"],
+[60,"CIS Melchor Rodríguez (Alcalá)","Madrid","pen",40.520,-3.340,null,4,null,null,null,null,"C",950,108,"Alcalá de Henares 7 km"],
+[29,"CIS Mercedes Pinto (Tenerife)","S.C. Tenerife","can",28.460,-16.270,null,4,null,null,null,null,"C",900,97,"Santa Cruz 2 km"],
+[79,"CIS Torre Espioca (Valencia)","Valencia","pen",39.350,-0.480,null,4,null,null,null,null,"C",800,99,"Picassent 7 km · Valencia 22 km"],
+[61,"CIS Victoria Kent (Madrid)","Madrid","pen",40.400,-3.700,null,4,null,null,null,null,"C",1150,110,"Madrid centro 3 km"]
+];
+const C=RAW.map(r=>({cod:r[0],name:r[1],prov:r[2],zone:r[3],lat:r[4],lon:r[5],cells:r[6],sch:r[7],tr:r[8],pab:r[9],sal:r[10],ant:r[11],cat:r[12],rent0:r[13],idx:r[14],near:r[15],cis:r[1].startsWith("CIS")}));
+const SCH={1:["MT-MT-N","L-L-L-L-L"],2:["T-MT-MN","L-L-L-L-L"],3:["MT-L-MT-N","L-L-L-L"],4:["CIS","turnos propios"]};
+const ANT=["< 3 años","3 a 6 años","6 a 9 años","> 9 años"];
+const ORIGINS=[
+ ["Ontinyent (46870)",38.8217,-0.6067],["Valencia",39.4699,-0.3763],["Xàtiva",38.9897,-0.5185],["Alcoi",38.6983,-0.4736],
+ ["Gandia",38.9675,-0.1810],["Alicante",38.3452,-0.4810],["Elche",38.2669,-0.6984],["Castellón de la Plana",39.9864,-0.0513],
+ ["Albacete",38.9943,-1.8585],["Murcia",37.9922,-1.1307],["Madrid",40.4168,-3.7038],["Otra (coordenadas)",null,null]];
+const ZONE_COL={pen:"var(--accent)",bal:"var(--warm)",can:"var(--bad)",ceu:"var(--mid)"};
+const ZONE_NAME={pen:"Península",bal:"Baleares",can:"Canarias",ceu:"Ceuta y Melilla"};
+const WORKDAYS=30.4*3/8;
+// Años orientativos para cada tramo de "Antigüedad acceso último concurso"
+const ANTY=[2,4.5,7.5,10];
+let PLAN={tgt:null,Y:0,H:3,homeCs:[]};
+const fmtY=y=>(Number.isInteger(y)?y:y.toLocaleString("es-ES",{maximumFractionDigits:1}))+(y===1?" año":" años"); // 3 jornadas por ciclo de 8 días
+
+// Municipio de referencia para el alquiler de cada centro (donde viviría la mayoría)
+const TOWN={57:"Betanzos",54:"Lugo",55:"Lugo",56:"Ourense",52:"Pontevedra",74:"Pamplona",75:"Alicante",76:"Villena",77:"Castellón de la Plana",78:"Benicarló",81:"Picassent",80:"Alicante",14:"Alcalá de Guadaíra",49:"Ceuta",50:"Badajoz",51:"Cáceres",58:"Logroño",64:"Alcalá de Henares",62:"Alcalá de Henares",63:"Valdemoro",65:"Navalcarnero",66:"Soto del Real",67:"Aranjuez",68:"Arganda del Rey",70:"Melilla",72:"Murcia",73:"Molina de Segura",35:"Albacete",36:"Alcázar de San Juan",38:"Manzanares",37:"Cuenca",39:"Aranjuez",40:"Aranjuez",41:"Ávila",42:"Burgos",44:"León",43:"Palencia",47:"Salamanca",45:"Segovia",46:"Soria",48:"Valladolid",21:"Teruel",20:"Calatayud",22:"Zaragoza",23:"Oviedo",26:"Palma",25:"Eivissa",27:"Maó",30:"Las Palmas de Gran Canaria",31:"Telde",28:"Arrecife",33:"San Cristóbal de La Laguna",32:"Santa Cruz de La Palma",34:"Santoña",3:"Almería",15:"El Puerto de Santa María",16:"El Puerto de Santa María",17:"El Puerto de Santa María",2:"Algeciras",9:"Córdoba",1:"Granada",10:"Huelva",11:"Jaén",12:"Alhaurín de la Torre",13:"Antequera",18:"Alcalá de Guadaíra",19:"Morón de la Frontera",53:"A Coruña",4:"Huelva",5:"Málaga",71:"Murcia",24:"Palma",59:"Navalcarnero",6:"Alcalá de Guadaíra",7:"Algeciras",8:"Granada",60:"Alcalá de Henares",29:"Santa Cruz de Tenerife",79:"Picassent",61:"Madrid"};
+// municipio: [€/m² al mes, fecha del dato, fuente, URL, nota]
+const _I="https://www.idealista.com/sala-de-prensa/informes-precio-vivienda/alquiler/",_F="https://www.fotocasa.es/es/indice-precio-vivienda/";
+const I=(v,f,p,n)=>[v,f,"Idealista",_I+p,n||""],F=(v,p,n)=>[v,"nov 2026","Fotocasa",_F+p+"/todas-las-zonas",n||""];
+const RENTM2={
+"Betanzos":I(8.4,"abr 2026","galicia/a-coruna-provincia/betanzos/","último dato disponible"),
+"A Coruña":I(11.5,"oct 2026","galicia/a-coruna-provincia/a-coruna/"),
+"Lugo":I(8.7,"oct 2026","galicia/lugo-provincia/"),
+"Ourense":I(8.6,"oct 2026","galicia/ourense-provincia/"),
+"Pontevedra":I(10.1,"oct 2026","galicia/pontevedra-provincia/"),
+"Pamplona":I(11.8,"oct 2026","navarra/navarra/"),
+"Badajoz":I(8.6,"oct 2026","extremadura/badajoz-provincia/"),
+"Cáceres":I(8.2,"oct 2026","extremadura/caceres-provincia/"),
+"Logroño":I(10.0,"oct 2026","la-rioja/la-rioja/"),
+"Alcalá de Henares":I(14.0,"oct 2026","madrid-comunidad/madrid-provincia/"),
+"Valdemoro":I(13.8,"oct 2026","madrid-comunidad/madrid-provincia/"),
+"Navalcarnero":I(13.2,"sep 2026","madrid-comunidad/madrid-provincia/navalcarnero/"),
+"Soto del Real":I(12.3,"oct 2026","madrid-comunidad/madrid-provincia/","sin dato propio: Colmenar Viejo"),
+"Aranjuez":I(13.1,"oct 2026","madrid-comunidad/madrid-provincia/"),
+"Arganda del Rey":I(13.5,"oct 2026","madrid-comunidad/madrid-provincia/"),
+"Madrid":I(23.4,"oct 2026","madrid-comunidad/madrid-provincia/"),
+"Albacete":I(9.2,"oct 2026","castilla-la-mancha/albacete-provincia/"),
+"Alcázar de San Juan":I(8.1,"oct 2026","castilla-la-mancha/ciudad-real-provincia/"),
+"Manzanares":I(7.7,"oct 2026","castilla-la-mancha/ciudad-real-provincia/","sin dato propio: media de la provincia"),
+"Cuenca":I(9.0,"oct 2026","castilla-la-mancha/cuenca-provincia/"),
+"Ávila":I(8.8,"oct 2026","castilla-y-leon/avila-provincia/"),
+"Burgos":I(11.0,"oct 2026","castilla-y-leon/burgos-provincia/"),
+"León":I(9.5,"oct 2026","castilla-y-leon/leon-provincia/"),
+"Palencia":I(9.5,"oct 2026","castilla-y-leon/palencia-provincia/"),
+"Salamanca":I(10.6,"oct 2026","castilla-y-leon/salamanca-provincia/"),
+"Segovia":I(13.5,"oct 2026","castilla-y-leon/segovia-provincia/"),
+"Soria":I(9.8,"oct 2026","castilla-y-leon/soria-provincia/"),
+"Valladolid":I(10.2,"oct 2026","castilla-y-leon/valladolid-provincia/"),
+"Teruel":I(9.5,"oct 2026","aragon/teruel-provincia/"),
+"Calatayud":I(7.8,"oct 2026","aragon/zaragoza-provincia/"),
+"Zaragoza":I(12.4,"oct 2026","aragon/zaragoza-provincia/"),
+"Oviedo":I(11.9,"oct 2026","asturias/asturias/"),
+"Santoña":I(12.6,"dic 2025","cantabria/cantabria/laredo/","sin dato propio: Laredo, dato antiguo"),
+"Castellón de la Plana":I(9.9,"oct 2026","comunitat-valenciana/castellon/castellon-de-la-plana-castello-de-la-plana/"),
+"Benicarló":I(9.1,"oct 2026","comunitat-valenciana/castellon/benicarlo/"),
+"Sevilla":F(14.37,"sevilla-capital"),
+"Alcalá de Guadaíra":F(9.20,"alcala-de-guadaira"),
+"Morón de la Frontera":F(6.63,"moron-de-la-frontera"),
+"Ceuta":F(12.97,"ceuta-capital"),
+"Melilla":F(12.09,"melilla-capital"),
+"Murcia":F(10.16,"murcia-capital"),
+"Molina de Segura":F(8.31,"molina-de-segura"),
+"Palma":F(19.58,"palma-de-mallorca"),
+"Eivissa":F(22.26,"eivissa"),
+"Maó":F(10.49,"mao-mahon"),
+"Las Palmas de Gran Canaria":F(15.97,"las-palmas-de-gran-canaria"),
+"Telde":F(13.71,"telde"),
+"Arrecife":F(15.48,"arrecife"),
+"Santa Cruz de Tenerife":F(14.38,"santa-cruz-de-tenerife-capital"),
+"San Cristóbal de La Laguna":F(12.55,"san-cristobal-de-la-laguna"),
+"Santa Cruz de La Palma":F(15.40,"santa-cruz-de-la-palma"),
+"Almería":F(8.98,"almeria-capital"),
+"El Puerto de Santa María":F(12.71,"el-puerto-de-santa-maria"),
+"Algeciras":F(9.09,"algeciras"),
+"Córdoba":F(9.42,"cordoba-capital"),
+"Granada":F(10.60,"granada-capital"),
+"Huelva":F(10.60,"huelva-capital"),
+"Jaén":F(7.68,"jaen-capital"),
+"Málaga":F(16.26,"malaga-capital"),
+"Alhaurín de la Torre":F(13.58,"alhaurin-de-la-torre"),
+"Antequera":F(7.88,"antequera"),
+"Alicante":F(14.07,"alicante-alacant"),
+"Villena":F(6.17,"villena"),
+"Valencia":F(18.81,"valencia-capital"),
+"Picassent":F(9.40,"picassent")
+};
+// Rutas reales en coche (OSRM / OpenStreetMap, sin tráfico), calculadas el 1 dic 2026 desde cada origen predefinido
+const RT_COD=[57,54,55,56,52,74,75,76,77,78,81,80,14,50,51,58,64,62,63,65,66,67,68,72,73,35,36,38,37,39,40,41,42,44,43,47,45,46,48,21,20,22,23,34,3,15,16,17,2,9,1,10,11,12,13,18,19,53,4,5,71,59,6,7,8,60,79,61];
+// por origen (mismo orden que ORIGINS): pares km, minutos
+const RT=[
+[932,623,893,599,910,611,882,598,965,668,581,385,86,69,47,57,164,116,215,174,74,59,86,69,596,432,648,465,638,434,576,385,383,270,383,270,354,264,405,284,419,298,336,239,318,222,155,115,138,106,123,109,277,201,294,220,271,203,317,228,317,228,493,357,609,413,728,495,619,427,626,466,471,332,461,334,597,418,233,163,329,226,435,289,843,576,773,520,341,242,697,499,697,499,697,499,663,460,457,331,419,303,693,489,394,301,543,383,487,336,595,428,612,447,970,646,693,489,536,371,155,115,405,284,596,432,663,460,419,291,383,270,74,59,378,263],
+[911,598,872,573,889,586,861,572,944,643,489,324,174,121,117,96,72,56,123,114,20,21,174,121,650,436,664,459,632,425,483,325,362,245,362,245,353,246,385,258,399,272,335,221,297,197,225,150,208,141,184,135,293,195,310,214,201,155,317,210,317,210,473,332,589,388,707,469,598,401,605,440,450,307,368,273,576,393,141,102,237,165,342,228,822,550,681,459,411,276,750,503,750,503,750,503,733,495,510,336,489,337,746,494,473,321,612,417,557,371,648,432,639,461,949,621,746,494,606,406,225,150,385,258,650,436,733,495,489,325,362,245,20,21,358,237],
+[944,616,904,592,922,604,894,591,977,661,561,368,105,85,67,63,144,100,195,158,54,42,105,85,608,425,660,458,650,427,556,369,395,263,395,263,366,256,417,276,431,291,348,231,329,215,175,117,158,107,135,102,289,194,306,213,251,186,329,221,329,221,505,350,621,406,740,488,631,420,638,459,483,325,441,317,609,411,213,146,309,210,415,272,855,569,753,504,361,243,708,491,708,491,708,491,683,462,469,324,439,304,705,482,406,293,563,384,507,338,607,421,632,448,981,639,705,482,556,373,175,117,417,276,608,425,683,462,439,292,395,263,54,42,390,255],
+[968,633,929,608,947,620,918,607,1001,678,607,400,55,47,64,62,190,132,241,190,100,75,55,47,633,441,685,475,674,443,602,401,420,280,420,280,390,273,442,293,456,307,372,248,354,232,136,100,141,106,159,118,314,210,330,229,297,219,354,237,354,237,530,367,646,423,764,504,656,436,662,475,508,342,487,350,633,428,259,178,355,242,461,305,879,585,799,536,329,227,669,494,669,494,669,494,652,446,494,340,407,288,729,498,430,310,531,368,475,322,632,437,600,432,1006,655,730,499,524,357,136,100,442,293,633,441,652,446,407,276,420,280,100,75,415,272],
+[967,635,928,611,946,623,917,610,1001,680,568,374,114,84,110,99,151,106,202,164,62,49,114,84,651,461,703,494,689,463,563,375,419,282,419,282,410,284,441,295,455,310,392,259,353,234,197,137,201,143,178,138,332,230,349,249,258,193,374,247,374,247,529,369,645,425,763,507,655,439,662,478,507,344,448,323,632,430,220,152,317,216,422,278,878,588,760,510,390,265,751,527,751,527,751,527,713,484,512,360,469,326,748,518,449,329,592,406,537,360,650,457,661,470,1005,658,748,518,585,395,197,137,441,295,651,461,713,484,469,314,419,282,62,49,414,275],
+[975,635,936,611,954,623,925,609,1008,680,650,438,11,15,71,65,258,173,309,231,168,115,11,15,594,409,692,477,681,446,645,438,427,282,427,282,397,275,449,295,463,309,379,250,361,234,90,67,94,73,166,121,321,213,337,232,327,225,361,239,361,239,537,369,653,425,771,507,663,439,669,478,515,344,530,387,640,430,303,214,398,279,504,342,886,588,842,573,283,195,622,462,622,462,622,462,605,414,501,343,361,256,689,469,420,302,485,336,429,289,592,408,554,400,1013,658,690,469,478,324,90,67,449,295,594,409,605,414,361,244,427,282,168,115,422,274],
+[971,631,931,606,949,619,921,605,1004,676,646,433,24,23,66,61,253,169,304,227,164,111,24,23,570,392,687,473,676,442,640,434,422,278,422,278,393,271,444,291,458,305,375,246,356,230,66,50,70,56,162,117,316,209,333,228,323,221,356,235,356,235,532,365,648,421,766,502,658,434,665,474,510,340,525,383,636,426,299,210,394,275,499,338,881,584,838,569,259,177,598,444,598,444,598,444,581,396,496,339,337,238,665,451,396,284,461,318,405,272,568,390,530,382,1008,654,666,452,454,307,66,50,444,291,570,392,581,396,337,227,422,278,164,111,417,270],
+[975,637,936,612,953,625,925,611,1008,682,489,327,256,171,199,147,4,10,54,69,99,70,256,171,713,476,728,498,696,465,483,327,426,284,426,284,417,285,449,297,463,311,399,260,361,236,307,200,290,191,241,182,357,234,374,253,265,194,381,249,381,249,536,371,511,402,658,495,553,430,669,480,514,346,368,276,640,432,141,105,237,168,342,231,886,590,681,462,493,327,814,543,814,543,814,543,815,545,574,375,571,388,810,533,537,360,694,468,639,421,712,472,703,500,1013,660,810,533,688,456,307,200,449,297,713,476,815,545,571,376,426,284,99,70,422,276],
+[810,534,771,509,789,522,760,508,844,579,579,396,165,114,106,90,233,170,284,228,178,124,165,114,473,340,527,376,516,345,548,390,262,181,262,181,232,174,284,194,298,208,215,149,196,133,155,106,138,96,9,24,156,112,172,131,163,124,196,138,196,138,372,268,488,324,606,405,498,337,505,377,350,243,453,301,475,329,232,172,327,238,432,300,721,487,667,473,341,232,573,407,573,407,573,407,583,414,334,239,325,244,570,397,271,209,462,336,407,290,472,336,457,364,848,557,570,398,456,325,155,106,284,194,473,340,583,414,339,244,262,181,178,124,257,173],
+[951,618,912,593,930,605,901,592,985,662,687,460,78,56,107,86,295,195,346,253,205,137,78,56,522,361,668,459,657,428,682,461,403,264,403,264,373,258,425,278,439,292,355,233,337,216,10,12,24,25,142,103,297,195,313,214,304,208,337,222,337,222,513,351,629,407,747,489,639,421,646,460,491,326,593,384,616,412,340,236,435,301,541,364,862,570,808,556,210,146,550,413,550,413,550,413,533,365,443,310,289,207,617,420,347,253,412,287,357,241,519,359,481,351,989,640,617,421,405,276,10,12,425,278,522,361,533,365,289,196,403,264,205,137,398,257],
+[552,363,513,339,531,351,502,337,586,408,390,285,417,276,359,252,420,280,471,338,360,241,417,276,523,363,406,267,304,207,324,244,38,35,38,35,40,51,34,34,45,49,51,45,73,57,408,268,391,258,262,186,157,115,174,135,165,118,66,55,66,55,114,97,245,170,348,235,240,167,247,206,92,72,228,155,217,158,316,227,266,194,339,230,463,316,424,319,542,381,633,425,633,425,633,425,662,452,384,262,404,282,615,399,347,247,541,375,486,328,522,359,512,387,590,386,615,400,534,363,408,268,34,34,523,363,662,452,418,282,38,35,360,241,4,8]];
+const RT_IDX=new Map(RT_COD.map((c,i)=>[c,i]));
+const DEF={origin:0,lat:38.8217,lon:-0.6067,home:["Valencia","Alicante"],w_eco:35,w_near:40,w_life:15,w_dem:10,plan:true,horizon:3,perm:2,planTarget:0,m2:60,house:"piso",usePab:true,pabCost:80,visits:3,ekm:0.20,tBal:120,tCan:240,tCeu:180,base:700,pref:"5",incCIS:false,sortBy:"score",pins:[],excl:[],rent:{}};
+let S;
+function load(){try{const s=JSON.parse(localStorage.getItem("oep26")||"null");S=Object.assign(structuredClone(DEF),s||{});}catch(e){S=structuredClone(DEF);}}
+function save(){try{localStorage.setItem("oep26",JSON.stringify(S));}catch(e){}}
+load();
+
+const $=id=>document.getElementById(id);
+const eur=v=>v==null?"—":Math.round(v).toLocaleString("es-ES")+" €";
+const eur2=v=>v==null?"—":v.toLocaleString("es-ES",{minimumFractionDigits:2,maximumFractionDigits:2})+" €";
+function hav(a,b,c,d){const R=6371,t=Math.PI/180,x=(c-a)*t,y=(d-b)*t;const h=Math.sin(x/2)**2+Math.cos(a*t)*Math.cos(c*t)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+
+function compute(){
+  const list=C.filter(c=>S.incCIS||!c.cis);
+  const homeSet=new Set(S.home);
+  const homeIdx=(()=>{let best=null,bd=1e9;for(const c of C){const d=hav(S.lat,S.lon,c.lat,c.lon);if(d<bd){bd=d;best=c;}}return best?best.idx:98;})();
+  for(const c of list){
+    const atHome=homeSet.has(c.prov);
+    c.atHome=atHome;
+    const rt=RT[S.origin],j=RT_IDX.get(c.cod);
+    c.realRoute=c.zone==="pen"&&rt!=null&&j!=null;
+    if(c.realRoute){c.km=rt[2*j];c.h=rt[2*j+1]/60;c.trip=c.km*2*S.ekm;}
+    else if(c.zone==="pen"){const road=hav(S.lat,S.lon,c.lat,c.lon)*1.22;c.km=road;c.h=road/90+0.25;c.trip=road*2*S.ekm;}
+    else{c.h={bal:3.5,can:6,ceu:5.5}[c.zone];c.trip={bal:S.tBal,can:S.tCan,ceu:S.tCeu}[c.zone];}
+    c.sal2=c.sal??2033.24; c.salEst=c.sal==null;
+    c.town=TOWN[c.cod];const rm=RENTM2[c.town];
+    c.m2=rm&&rm[0]?rm[0]:null; c.rentSrc=rm||null;
+    c.rentAuto=c.m2?Math.round(c.m2*S.m2/10)*10:c.rent0;
+    c.rentManual=S.rent[c.cod]!=null;
+    const rentBase=S.rent[c.cod]??c.rentAuto;
+    if(atHome){c.house=0;c.houseLbl="Vives en casa";c.living=S.base*homeIdx/100;c.travel=c.zone==="pen"?WORKDAYS*c.trip:0;c.travelLbl=`Coche diario (${WORKDAYS.toFixed(1)} jornadas)`;}
+    else{
+      if(S.usePab&&c.pab){c.house=S.pabCost;c.houseLbl="Pabellón";}
+      else{c.house=rentBase*(S.house==="hab"?0.45:1);c.houseLbl=S.house==="hab"?"Habitación (45 % de un piso)":"Alquiler de piso";}
+      c.living=S.base*c.idx/100;c.travel=S.visits*c.trip;c.travelLbl=`${S.visits} viajes a casa`;
+    }
+    c.bal=c.sal2-c.house-c.living-c.travel;
+    const schPref=S.pref==="5"?{1:1,2:0.9,3:0.45,4:0.6}[c.sch]:1;
+    c.life=(schPref+(c.pab==null?0.6:c.pab?1:0.5)+(c.tr==null?0.6:c.tr?1:0.4))/3;
+    c.dem=c.ant==null?0.2:c.ant/3;
+    c.near=Math.exp(-c.h/3);
+  }
+  // Plan a N años: tras la permanencia mínima se concursa para volver a una plaza de casa
+  const homeCs=list.filter(c=>c.atHome&&!c.cis);
+  let tgt=homeCs.find(c=>c.cod===S.planTarget)||null;
+  if(!tgt&&homeCs.length)tgt=[...homeCs].sort((a,b)=>(ANTY[a.ant??0]-ANTY[b.ant??0])||(b.bal-a.bal))[0];
+  const H=S.horizon,Y=tgt?Math.max(S.perm,ANTY[tgt.ant??0]):H;
+  for(const c of list){
+    const a=(!S.plan||c.atHome||!tgt)?H:Math.min(H,Y),b=H-a;
+    c.pa=a;c.pb=b;
+    c.pBal=b>0?(a*c.bal+b*tgt.bal)/H:c.bal;
+    c.pNear=b>0?(a*c.near+b*tgt.near)/H:c.near;
+    c.pTotal=c.pBal*12*H;
+  }
+  const val=c=>S.plan?c.pBal:c.bal;
+  const bals=list.map(val),mn=Math.min(...bals),mx=Math.max(...bals);
+  const W=S.w_eco+S.w_near+S.w_life+S.w_dem||1;
+  for(const c of list){c.eco=(val(c)-mn)/((mx-mn)||1);const nr=S.plan?c.pNear:c.near;c.score=100*(S.w_eco*c.eco+S.w_near*nr+S.w_life*c.life+S.w_dem*c.dem)/W;}
+  PLAN={tgt,Y,H,homeCs};
+  const key={score:(a,b)=>b.score-a.score,bal:(a,b)=>val(b)-val(a),h:(a,b)=>a.h-b.h}[S.sortBy];
+  const auto=[...list].sort(key);
+  const pins=S.pins.map(k=>list.find(c=>c.cod===k)).filter(Boolean);
+  const excl=new Set(S.excl);
+  const mid=auto.filter(c=>!S.pins.includes(c.cod)&&!excl.has(c.cod));
+  const tail=auto.filter(c=>excl.has(c.cod)&&!S.pins.includes(c.cod));
+  return {order:[...pins,...mid,...tail],mn,mx,homeIdx};
+}
+
+let open=null;
+function render(){
+  const {order}=compute();
+  // origen
+  $("originLabel").textContent=`Origen: ${ORIGINS[S.origin][0]} · ${S.lat.toFixed(3)}, ${S.lon.toFixed(3)}`;
+  // podio
+  $("podium").innerHTML=order.slice(0,3).map((c,i)=>`<article class="pod"><span class="n">${i+1}.º · COD ${c.cod}</span><span class="t">${c.name}</span>
+    <div class="kv"><span>Te quedan <b class="${c.bal>=0?"pos":"neg"}">${eur(c.bal)}</b> al mes</span><span>${c.km!=null?`<b>${Math.round(c.km)} km</b> · `:""}<b>${fmtH(c.h)}</b> a casa</span><span>En ${PLAN.H} años <b>${eur(c.pTotal)}</b></span><span>Puntuación <b>${c.score.toFixed(0)}</b></span></div></article>`).join("");
+  // tabla
+  const th=`<thead><tr><th class="l">#</th><th class="l">Centro</th><th>Distancia</th><th>Sueldo neto</th><th>Vivienda</th><th>Viajes</th><th>Vida</th><th>Te queda</th><th>En ${PLAN.H} años</th><th class="l">Horario</th><th class="l">Demanda</th><th class="l">Puntuación</th><th></th></tr></thead>`;
+  const rows=order.map((c,i)=>{
+    const pinned=S.pins.includes(c.cod),ex=S.excl.includes(c.cod);
+    const chips=(c.atHome?'<span class="chip home">en casa</span>':"")+(c.zone!=="pen"?`<span class="chip isl">${ZONE_NAME[c.zone]}</span>`:"")+(pinned?'<span class="chip pin">fijado</span>':"")+(c.salEst?'<span class="chip">sueldo estimado</span>':"");
+    const sch=SCH[c.sch];
+    const main=`<tr class="main${ex?" excl":""}${c.atHome?" home":""}" data-cod="${c.cod}" tabindex="0" aria-expanded="${open===c.cod}">
+      <td class="l ord">${i+1}</td>
+      <td class="l"><span class="cn">${c.name}${chips}<small>${c.prov} · COD ${c.cod} · cat. ${c.cat}${c.cells?` · ${c.cells} celdas`:""}</small></span></td>
+      <td class="num">${c.km!=null?(c.realRoute?"":"≈")+Math.round(c.km)+" km<br>":""}<span style="color:var(--muted)">${c.zone!=="pen"?"≈":""}${fmtH(c.h)}</span></td>
+      <td class="num">${eur(c.sal2)}</td>
+      <td class="num">${c.house?"−"+eur(c.house):"0 €"}</td>
+      <td class="num">−${eur(c.travel)}</td>
+      <td class="num">−${eur(c.living)}</td>
+      <td class="num ${c.bal>=0?"pos":"neg"}"><b>${eur(c.bal)}</b></td>
+      <td class="num">${eur(c.pTotal)}<br><span style="color:var(--muted);font-size:11.5px">${c.atHome?"te quedas":c.pb>0?`${fmtY(c.pa)} aquí`:"todo aquí"}</span></td>
+      <td class="sched">${sch[0]}<br><span class="r">${sch[1]}</span></td>
+      <td class="l">${c.ant==null?'<span style="color:var(--muted)">—</span>':`<span class="dem" title="${ANT[c.ant]}">${[0,1,2,3].map(k=>`<i class="${k<=c.ant?"on":""}"></i>`).join("")}</span>`}</td>
+      <td class="l num"><span class="bar"><i style="width:${c.score.toFixed(0)}%"></i></span>${c.score.toFixed(0)}</td>
+      <td><div class="act"><button type="button" data-pin="${c.cod}" title="${pinned?"Quitar de fijados":"Fijar arriba"}" aria-label="Fijar">${pinned?"☆":"★"}</button><button type="button" data-ex="${c.cod}" title="${ex?"Recuperar":"Mandar al final"}" aria-label="Descartar">${ex?"↺":"✕"}</button></div></td></tr>`;
+    const det=open===c.cod?`<tr class="det"><td colspan="13"><div class="detgrid">
+      <div><h3>Desglose mensual</h3><div class="brk">
+        <span>Sueldo neto V1${c.salEst?" (estimado)":""}</span><span>${eur2(c.sal2)}</span>
+        <span>${c.houseLbl}</span><span>−${eur(c.house)}</span>
+        <span>Gastos de vida (índice ${c.atHome?"de tu zona":c.idx})</span><span>−${eur(c.living)}</span>
+        <span>${c.travelLbl}</span><span>−${eur(c.travel)}</span>
+        <span class="tot">Te queda</span><span class="tot">${eur(c.bal)}</span></div></div>
+      <div><h3>Plan a ${PLAN.H} años</h3><div class="brk">
+        ${c.atHome?`<span style="font-family:var(--f-body);text-align:left;grid-column:1/-1">Ya es una plaza de casa: no necesitas concursar.</span>`
+        :c.pb>0?`<span>Aquí (permanencia + concurso)</span><span>${fmtY(c.pa)} × ${eur(c.bal)}</span>
+        <span>Después en ${PLAN.tgt.name.replace(/ \(.+\)/,"")}</span><span>${fmtY(c.pb)} × ${eur(PLAN.tgt.bal)}</span>`
+        :`<span style="font-family:var(--f-body);text-align:left;grid-column:1/-1">${!S.plan?"El plan está desactivado: cuenta todo el horizonte aquí.":PLAN.tgt?`Volver a casa llevaría ${fmtY(PLAN.Y)}, más que el horizonte: todo el plan transcurre aquí.`:"No hay plaza de casa marcada: todo el plan transcurre aquí."}</span>`}
+        <span class="tot">Total en ${PLAN.H} años</span><span class="tot">${eur(c.pTotal)}</span>
+        <span>Media al mes</span><span>${eur(c.pBal)}</span></div></div>
+      <div><h3>El centro</h3><div class="brk">
+        <span>Cerca de</span><span style="font-family:var(--f-body)">${c.near}</span>
+        <span>Transporte del centro</span><span>${c.tr==null?"—":c.tr?"Sí":"No"}</span>
+        <span>Pabellón trabajadores</span><span>${c.pab==null?"—":c.pab?"Sí":"No"}</span>
+        <span>Último concurso</span><span>${c.ant==null?"—":ANT[c.ant]}</span>
+        <span>Ruta desde casa</span><span>${c.zone!=="pen"?"avión o barco, ≈"+fmtH(c.h)+" puerta a puerta":(c.realRoute?"":"≈")+Math.round(c.km)+" km · "+fmtH(c.h)+(c.realRoute?" en coche":" (estimado)")}</span>
+        <span>Ida y vuelta a casa</span><span>${eur(c.trip)}</span></div></div>
+      <div><h3>Alquiler en ${c.town}</h3>
+        <p class="hint" style="margin-bottom:6px">${c.m2?`<b style="color:var(--ink);font-family:var(--f-mono)">${c.m2.toLocaleString("es-ES",{minimumFractionDigits:1,maximumFractionDigits:2})} €/m²</b> × ${S.m2} m² = ${eur(c.rentAuto)}/mes<br>Fuente: ${c.rentSrc[3]?`<a href="${c.rentSrc[3]}" target="_blank" rel="noopener">${c.rentSrc[2]}</a>`:c.rentSrc[2]}, ${c.rentSrc[1]}${c.rentSrc[4]?` · ${c.rentSrc[4]}`:""}`:`Sin dato publicado para ${c.town}: se usa la estimación de ${c.rent0} €.`}</p>
+        <label class="f"><span>Tu cifra para este centro (€/mes)</span><input type="number" id="rent_${c.cod}" data-rent="${c.cod}" value="${S.rent[c.cod]??c.rentAuto}" step="10"></label>
+        <p class="hint" style="margin-top:6px">${c.atHome?"Está en una provincia marcada como casa: no se cuenta alquiler.":c.rentManual?"Usas tu propia cifra. Bórrala o pon la calculada para volver al dato publicado.":"Si encuentras un piso concreto, escribe su precio aquí. Se guarda en este navegador."}</p></div>
+    </div></td></tr>`:"";
+    return main+det;
+  }).join("");
+  $("tbl").innerHTML=th+"<tbody>"+rows+"</tbody>";
+  // anexo
+  $("anexo").innerHTML=`<div style="font-weight:600"><span>Ord.</span><span>Centro</span><span>COD</span></div>`+order.map((c,i)=>`<div><span>${i+1}</span><span>${c.name}</span><span>${c.cod}</span></div>`).join("");
+  $("tsv").value="Orden\tCentro Penitenciario\tCOD\n"+order.map((c,i)=>`${i+1}\t${c.name}\t${c.cod}`).join("\n");
+  lastOrder=order;
+  // controles del plan (dependen de las provincias de casa)
+  $("planTitle").textContent=`Plan a ${S.horizon} ${S.horizon===1?"año":"años"}`;
+  $("planTarget").innerHTML=`<option value="0">Automática${PLAN.tgt&&!PLAN.homeCs.some(c=>c.cod===S.planTarget)?`: ${PLAN.tgt.name}`:""}</option>`+PLAN.homeCs.map(c=>`<option value="${c.cod}">${c.name} · ${ANT[c.ant??0]}</option>`).join("");
+  $("planTarget").value=PLAN.homeCs.some(c=>c.cod===S.planTarget)?S.planTarget:0;
+  $("planHint").textContent=!S.plan?"Desactivado: cada centro se valora como si te quedaras todo el horizonte.":!PLAN.tgt?"Marca al menos una provincia de casa para calcular la vuelta.":`Calcula ${fmtY(PLAN.Y)} hasta volver a ${PLAN.tgt.name}: ${fmtY(S.perm)} de permanencia mínima y ${ANT[PLAN.tgt.ant??0].replace("< ","menos de ").replace("> ","más de ")} de antigüedad en el último concurso.`;
+  scatter(order);
+  mapSVG(order);
+  notes(order);
+}
+function fmtH(h){const H=Math.floor(h),m=Math.round((h-H)*60);return H?`${H} h ${String(m).padStart(2,"0")}`:`${m} min`;}
+
+function scatter(list){
+  const Wd=640,Ht=330,P={l:58,r:16,t:14,b:40};
+  const xs=list.map(c=>c.h),ys=list.map(c=>c.bal);
+  const x0=0,x1=Math.ceil(Math.max(...xs)),y0=Math.floor(Math.min(...ys)/250)*250,y1=Math.ceil(Math.max(...ys)/250)*250;
+  const X=v=>P.l+(v-x0)/(x1-x0)*(Wd-P.l-P.r),Y=v=>Ht-P.b-(v-y0)/((y1-y0)||1)*(Ht-P.t-P.b);
+  let g="";
+  for(let v=y0;v<=y1;v+=250){g+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="${v===0?1.5:1}"/><text x="${P.l-8}" y="${Y(v)+4}" text-anchor="end">${v.toLocaleString("es-ES")} €</text>`;}
+  for(let v=0;v<=x1;v+=1){g+=`<text x="${X(v)}" y="${Ht-P.b+16}" text-anchor="middle">${v} h</text>`;}
+  g+=`<text x="${(P.l+Wd-P.r)/2}" y="${Ht-6}" text-anchor="middle">Tiempo de viaje a casa</text>`;
+  const top=new Set(list.slice(0,5).map(c=>c.cod));
+  const pts=[...list].reverse().map(c=>{const t=top.has(c.cod);return `<circle cx="${X(c.h).toFixed(1)}" cy="${Y(c.bal).toFixed(1)}" r="${t?6:4}" fill="${ZONE_COL[c.zone]}" fill-opacity="${t?1:.55}" stroke="${t?"var(--ink)":"none"}" stroke-width="1.2"><title>${c.name}: ${eur(c.bal)} · ${fmtH(c.h)}</title></circle>`;}).join("");
+  const labs=list.slice(0,5).map((c,i)=>`<text x="${X(c.h)+9}" y="${Y(c.bal)+4}" style="fill:var(--ink);font-weight:600">${i+1}</text>`).join("");
+  $("scatter").innerHTML=`<svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="Dinero mensual restante frente a horas de viaje a casa">${g}${pts}${labs}</svg>`;
+  $("legend").innerHTML=Object.keys(ZONE_NAME).map(z=>`<span><i style="background:${ZONE_COL[z]}"></i>${ZONE_NAME[z]}</span>`).join("")+`<span>Los números marcan tus 5 primeros. Arriba a la izquierda es mejor.</span>`;
+}
+
+// Contorno simplificado (lon, lat). Trazado a mano: sirve de referencia, no es cartografía exacta.
+const SHAPES={
+ pen:[[-8.87,41.87],[-8.9,42.1],[-8.85,42.4],[-9.05,42.55],[-9.3,42.9],[-9.2,43.2],[-8.4,43.37],[-8,43.7],[-7.7,43.75],[-7.05,43.55],[-6.2,43.57],[-5.7,43.56],[-4.7,43.42],[-3.8,43.47],[-3,43.38],[-2,43.32],[-1.79,43.37],[-1.4,43.2],[-0.7,42.85],[0,42.7],[0.7,42.85],[1.45,42.45],[2.1,42.4],[2.7,42.4],[3.17,42.43],[3.3,42.3],[3.1,41.9],[2.2,41.4],[1.25,41.1],[0.9,40.72],[0.4,40.3],[-0.05,39.98],[-0.3,39.47],[-0.2,39.1],[0.2,38.75],[-0.48,38.34],[-0.65,38],[-0.75,37.63],[-0.98,37.58],[-1.63,37.37],[-1.9,36.95],[-2,36.73],[-2.45,36.83],[-3.2,36.73],[-4.42,36.72],[-4.9,36.5],[-5.35,36.15],[-5.6,36.02],[-6,36.2],[-6.3,36.53],[-6.4,36.8],[-6.95,37.15],[-7.4,37.18],[-7.5,37.55],[-7.25,38],[-7.1,38.2],[-7.3,38.45],[-7.05,38.85],[-7.25,39.2],[-7.53,39.66],[-7,39.67],[-6.85,40.25],[-6.8,40.85],[-6.4,41.05],[-6.2,41.58],[-6.55,41.7],[-6.95,41.95],[-7.6,41.88],[-8.1,41.8],[-8.2,42.05]],
+ mal:[[2.35,39.58],[2.95,39.95],[3.2,39.85],[3.48,39.7],[3.25,39.35],[2.98,39.35],[2.75,39.5],[2.6,39.55]],
+ men:[[3.8,40],[4.3,39.98],[4.32,39.82],[3.85,39.93]],
+ ibi:[[1.22,38.98],[1.4,39.12],[1.62,39.03],[1.45,38.85],[1.25,38.88]],
+ can:[[[-15.6,27.96],[0.24,0.23]],[[-16.55,28.3],[0.35,0.2]],[[-17.86,28.68],[0.12,0.2]],[[-13.65,29.03],[0.2,0.16]],[[-14.05,28.4],[0.3,0.2]],[[-17.23,28.11],[0.1,0.08]],[[-18.03,27.75],[0.12,0.07]]]
+};
+const AFRICA=[[-6.1,35.6],[-5.9,35.8],[-5.3,35.9],[-5.2,35.6],[-4.6,35.2],[-3.9,35.2],[-3.1,35.25],[-2.9,35.4],[-2.6,35.15],[-2,35.08],[-1.2,35.3],[-0.4,35.85],[0.6,36.15],[1.8,36.6],[3.2,36.8],[4.5,36.9]];
+function mapSVG(order){
+  const W=760,k=69.8,cx=Math.cos(40*Math.PI/180),H=Math.round(9*k);
+  const P=([lo,la])=>[(lo+9.6)*cx*k,(44-la)*k];
+  const k2=55,cc=Math.cos(28.5*Math.PI/180),ix=W-262,iy=H-124;
+  const Pc=([lo,la])=>[ix+6+(lo+18.3)*cc*k2,iy+4+(29.6-la)*k2];
+  const proj=c=>c.zone==="can"?Pc([c.lon,c.lat]):P([c.lon,c.lat]);
+  const poly=pts=>"M"+pts.map(p=>P(p).map(v=>v.toFixed(1)).join(",")).join("L")+"Z";
+  let s=`<path class="ghost" d="M${AFRICA.map(p=>P(p).map(v=>v.toFixed(1)).join(",")).join("L")}"/>`;
+  s+=["pen","mal","men","ibi"].map(n=>`<path class="land" d="${poly(SHAPES[n])}"/>`).join("");
+  s+=`<rect class="inset" x="${ix}" y="${iy}" width="256" height="118" rx="6"/><text x="${ix+8}" y="${iy+112}">Canarias</text>`;
+  s+=SHAPES.can.map(([c,r])=>{const [x,y]=Pc(c);return `<ellipse class="land" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(r[0]*cc*k2).toFixed(1)}" ry="${(r[1]*k2).toFixed(1)}"/>`;}).join("");
+  // agrupar centros en la misma ubicación
+  const rank=new Map(order.map((c,i)=>[c.cod,i+1]));
+  const groups=new Map();
+  for(const c of order){const key=c.lat.toFixed(2)+","+c.lon.toFixed(2);(groups.get(key)||groups.set(key,[]).get(key)).push(c);}
+  const excl=new Set(S.excl);
+  const sc=order.map(c=>c.score),mn=Math.min(...sc),mx=Math.max(...sc);
+  const home=P([S.lon,S.lat]);
+  const inMain=S.lon>-9.6&&S.lon<4.6&&S.lat>35&&S.lat<44;
+  let routes="";
+  if($("mapLines").checked&&inMain){
+    for(const c of order.slice(0,5)){const [x,y]=proj(c);const mx2=(home[0]+x)/2,my2=(home[1]+y)/2-Math.hypot(x-home[0],y-home[1])*0.18;routes+=`<path class="route" d="M${home[0].toFixed(1)},${home[1].toFixed(1)} Q${mx2.toFixed(1)},${my2.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}"/>`;}
+  }
+  const gs=[...groups.values()].map(g=>{g.sort((a,b)=>rank.get(a.cod)-rank.get(b.cod));return g;}).sort((a,b)=>rank.get(b[0].cod)-rank.get(a[0].cod));
+  const dots=gs.map(g=>{
+    const c=g[0],r0=rank.get(c.cod),[x,y]=proj(c),allEx=g.every(v=>excl.has(v.cod));
+    const t=(c.score-mn)/((mx-mn)||1),big=r0<=10;
+    const fill=allEx?"none":`color-mix(in srgb,var(--accent) ${Math.round(12+88*t)}%,var(--line))`;
+    const tip=g.map(v=>`${rank.get(v.cod)}.º ${v.name} · ${eur(v.bal)} · ${fmtH(v.h)}`).join("\n");
+    return `<g><circle class="dot" data-cod="${c.cod}" tabindex="0" role="button" aria-label="${c.name}, puesto ${r0}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${big?9.5:5.5}" style="fill:${fill};${allEx?"stroke:var(--muted);stroke-dasharray:2 2":""}"><title>${tip}</title></circle>${big?`<text class="rk" x="${x.toFixed(1)}" y="${(y+3.5).toFixed(1)}" text-anchor="middle">${r0}</text>`:""}${g.length>1?`<text x="${(x+(big?11:8)).toFixed(1)}" y="${(y-6).toFixed(1)}" style="font-size:10px">×${g.length}</text>`:""}</g>`;
+  }).join("");
+  const star=inMain?`<g transform="translate(${home[0].toFixed(1)},${home[1].toFixed(1)})"><path d="M0,-11L3,-3.5L11,-3.5L4.5,1.5L7,9.5L0,4.5L-7,9.5L-4.5,1.5L-11,-3.5L-3,-3.5Z" style="fill:var(--warm);stroke:var(--panel);stroke-width:1.5"/><text x="14" y="4" style="fill:var(--ink);font-weight:600">${ORIGINS[S.origin][0].replace(/ \(.*\)/,"")}</text></g>`:"";
+  $("map").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa de los centros coloreados por puntuación">${s}${routes}${dots}${star}</svg>`;
+  $("mapLegend").innerHTML=`<span>Puntuación baja<span class="ramp"></span>alta</span><span>El número es el puesto en tu lista (10 primeros)</span><span>×N: varios centros en el mismo sitio</span><span>Pulsa un punto para ver su fila</span>`;
+}
+// Nombres oficiales del Anexo X
+const ANX={52:"A LAMA",35:"ALBACETE",1:"ALBOLOTE",36:"ALCAZAR DE SAN JUAN",2:"ALGECIRAS",75:"ALICANTE CUMPLIMIENTO",76:"ALICANTE II",3:"ALMERIA CUMPLIMIENTO",28:"ARRECIFE",23:"ASTURIAS",41:"AVILA",50:"BADAJOZ",42:"BURGOS",51:"CACERES",77:"CASTELLON",78:"CASTELLON II (ALBOCASSER)",49:"CEUTA",53:"CIS CARMELA ARIAS Y DIAZ DE RABAGO (A CORUÑA)",4:"CIS DAVID BELTRAN CATALA (HUELVA)",5:"CIS EVARISTO MARTIN NIETO (MALAGA)",71:"CIS GUILLERMO MIRANDA (MURCIA)",24:"CIS JOAQUIN RUIZ-GIMENEZ (MALLORCA)",59:"CIS JOSEFINA ALDECOA (NAVALCARNERO)",6:"CIS LUIS JIMENEZ DE ASUA (SEVILLA)",7:"CIS MANUEL MONTESINOS (ALGECIRAS)",8:"CIS MATILDE CANTOS FERNANDEZ (GRANADA)",60:"CIS MELCHOR RODRIGUEZ GARCIA (ALC. HENARES)",29:"CIS MERCEDES PINTO (TENERIFE)",79:"CIS TORRE ESPIOCA (VALENCIA)",61:"CIS VICTORIA KENT (MADRID)",9:"CORDOBA",37:"CUENCA",20:"DAROCA",34:"EL DUESO (SANTOÑA)",38:"HERRERA DE LA MANCHA",10:"HUELVA",25:"IBIZA",11:"JAEN",43:"LA MORALEJA (DUEÑAS)",30:"LAS PALMAS",31:"LAS PALMAS II",44:"LEON",58:"LOGROÑO",54:"LUGO-BONXE",55:"LUGO-MONTERROSO",62:"MADRID II (ALCALA DE HENARES)",63:"MADRID III (VALDEMORO)",64:"MADRID I-MUJERES (ALCALA DE HENARES)",65:"MADRID IV (NAVALCARNERO)",66:"MADRID V (SOTO DEL REAL)",67:"MADRID VI (ARANJUEZ)",68:"MADRID VII (ESTREMERA)",12:"MALAGA",13:"MALAGA 2",26:"MALLORCA",70:"MELILLA",27:"MENORCA",72:"MURCIA",73:"MURCIA II",39:"OCAÑA I",40:"OCAÑA II",56:"OURENSE",74:"PAMPLONA I",80:"PSIQUIATRICO PENITENCIARIO DE ALICANTE",14:"PSIQUIATRICO PENITENCIARIO DE SEVILLA",15:"PUERTO STª MARIA I",16:"PUERTO STª MARIA II",17:"PUERTO STª MARIA III",32:"SANTA CRUZ DE LA PALMA",45:"SEGOVIA",69:"SERVICIOS CENTRALES",18:"SEVILLA",19:"SEVILLA II (MORON DE LA FRONTERA)",46:"SORIA",57:"TEIXEIRO (CURTIS)",33:"TENERIFE",21:"TERUEL",47:"TOPAS",81:"VALENCIA",48:"VALLADOLID",22:"ZUERA"};
+// Reproduce el Anexo XI: A4 vertical, dos bloques (1-41 y 42-81), cabecera azul oscuro y filas alternas en azul claro
+function buildAnexoPDF(order){
+  const {jsPDF}=window.jspdf;
+  const doc=new jsPDF({unit:"mm",format:"a4",orientation:"portrait"});
+  const NAVY=[31,78,121],LIGHT=[221,235,247],MID=[155,194,230],INK=[0,0,0];
+  const top=29.2,hh=4.3,rh=5.17,gap=0.35;
+  const blocks=[{x:[9.6,21.3,86.8,102.4],from:1,to:41},{x:[108.3,120.2,185.8,201.5],from:42,to:81}];
+  doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(...INK);
+  doc.text("ANEXO XI",105,23,{align:"center"});
+  for(const b of blocks){
+    const [x0,x1,x2,x3]=b.x;
+    doc.setFillColor(...NAVY);doc.rect(x0,top,x3-x0,hh,"F");
+    doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(8);
+    const hy=top+hh/2+1.1;
+    doc.text("Orden",(x0+x1)/2,hy,{align:"center"});doc.text("Centro Penitenciario",(x1+x2)/2,hy,{align:"center"});doc.text("COD",(x2+x3)/2,hy,{align:"center"});
+    for(let n=b.from;n<=b.to;n++){
+      const i=n-b.from,y=top+hh+i*rh,light=i%2===0;
+      if(light){doc.setFillColor(...LIGHT);doc.rect(x0,y,x1-x0-gap,rh,"F");doc.rect(x1,y,x2-x1-gap,rh,"F");doc.rect(x2,y,x3-x2,rh,"F");}
+      else{doc.setFillColor(...MID);doc.rect(x0,y,x3-x0,rh,"F");}
+      const ty=y+rh/2+1.1;
+      doc.setTextColor(...INK);doc.setFont("helvetica","normal");doc.setFontSize(8);
+      doc.text(String(n),(x0+x1)/2,ty,{align:"center"});
+      const c=order[n-1];
+      if(c){
+        const name=ANX[c.cod]||c.name.toUpperCase();
+        let fs=7.5;doc.setFontSize(fs);
+        while(doc.getTextWidth(name)>x2-x1-3&&fs>5.5){fs-=0.25;doc.setFontSize(fs);}
+        doc.text(name,x1+1.5,ty);
+        doc.setFontSize(8);doc.text(String(c.cod),(x2+x3)/2,ty,{align:"center"});
+      }
+    }
+    doc.setDrawColor(...MID);doc.setLineWidth(0.5);
+    const yb=top+hh+(b.to-b.from+1)*rh;doc.line(x0,yb,x3,yb);
+  }
+  return doc.output("arraybuffer");
+}
+let lastOrder=[];
+function notes(order){
+  const homeC=order.filter(c=>c.atHome&&!c.cis);
+  const easy=homeC.filter(c=>c.ant===0).map(c=>c.name.replace(/ \(.+\)/,"")).join(", ");
+  const hard=homeC.filter(c=>c.ant>=2).map(c=>c.name).join(", ");
+  const best=[...order].sort((a,b)=>b.bal-a.bal)[0];
+  const items=[
+    ["Volver a casa por concurso",`En el último concurso bastaron menos de 3 años para entrar en ${easy||"los centros de tus provincias"}. ${hard?hard+" pidió más de 6 años, así que conviene ponerlo arriba si puedes conseguirlo ahora.":""}`],
+    ["La plaza que más dinero deja",`${best.name}: ${eur(best.bal)} al mes con tus parámetros. Ceuta, Melilla y Canarias pagan más por indemnización de residencia, pero el viaje a casa encarece cada visita.`],
+    ["Cómo se calcula el plan",`Se supone que el centro que pides es también tu destino inicial y que concursas en cuanto cumples la permanencia mínima. También se supone que la plaza de casa pide la misma antigüedad que en el último concurso (menos de 3 años cuenta como 2; de 3 a 6, como 4,5; de 6 a 9, como 7,5; más de 9, como 10). No cuenta los meses de prácticas ni lo que tarda en resolverse el concurso, así que la vuelta real suele llegar algo más tarde. Es una orientación.`],
+    ["Horario y visitas",`Con MT-MT-N o T-MT-MN tienes cinco días libres seguidos cada ciclo de ocho, unas 3,8 veces al mes. Con MT-L-MT-N solo son cuatro, lo que complica volver a casa desde lejos.`],
+    ["Pabellón",`Si el centro tiene pabellón para trabajadores, el alquiler casi desaparece. El coste real depende del centro: confírmalo antes de contar con él.`],
+    ["Descuento de residente",`Si te empadronas en Baleares, Canarias, Ceuta o Melilla tienes un 75 % de descuento en vuelos y barcos a la península. Ajusta el coste de ida y vuelta si te vas a empadronar.`],
+    ["El Anexo XI es para las prácticas",`El Anexo X lleva el título «C.P. fase de perfeccionamiento»: elige dónde haces esa fase de las prácticas. La convocatoria (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-13226" target="_blank" rel="noopener">BOE-A-2026-13226</a>) no incluye estos anexos, y su base 9.5 dice que el destino inicial se adjudica después «según la petición de destino de acuerdo con la puntuación total obtenida». Las bases no dicen si ese destino será el mismo centro ni qué pasa si dejas centros sin pedir: consúltalo en la resolución que acompaña al Anexo XI.`],
+    ["Permanencia y concurso",`Las bases del último concurso general de Instituciones Penitenciarias (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-22274" target="_blank" rel="noopener">BOE-A-2025-22274</a>, base segunda) exigen permanecer «un mínimo de dos años» en cada destino definitivo antes de concursar. No aclaran si el destino inicial de nuevo ingreso cuenta igual. Para obtener plaza hacen falta al menos 15 puntos: la antigüedad da 0,86 por año y el trabajo desarrollado hasta 0,25 por mes. Tener hijos o un cónyuge con destino en el municipio suma hasta 10 puntos más.`]
+  ];
+  $("notes").innerHTML=items.map(([t,p])=>`<div class="note"><b>${t}</b><p>${p}</p></div>`).join("");
+}
+
+// controles
+function initControls(){
+  $("origin").innerHTML=ORIGINS.map((o,i)=>`<option value="${i}">${o[0]}</option>`).join("");
+  const provs=[...new Set(C.map(c=>c.prov))].sort((a,b)=>a.localeCompare(b,"es"));
+  const order=["Valencia","Alicante","Castellón","Murcia","Albacete","Madrid"];
+  const shown=[...order,...provs.filter(p=>!order.includes(p))];
+  $("homeProv").innerHTML=shown.slice(0,6).map(p=>`<label><input type="checkbox" value="${p}" id="hp_${p}"> ${p}</label>`).join("");
+  sync();
+  $("origin").onchange=e=>{S.origin=+e.target.value;const o=ORIGINS[S.origin];if(o[1]!=null){S.lat=o[1];S.lon=o[2];}sync();update();};
+  $("lat").oninput=e=>{S.lat=+e.target.value||0;update();};
+  $("lon").oninput=e=>{S.lon=+e.target.value||0;update();};
+  $("homeProv").onchange=()=>{S.home=[...$("homeProv").querySelectorAll("input:checked")].map(i=>i.value);update();};
+  for(const k of ["w_eco","w_near","w_life","w_dem","pabCost","visits","ekm","base","m2","horizon","perm"]) $(k).oninput=e=>{S[k]=+e.target.value;lbl();update();};
+  for(const k of ["tBal","tCan","tCeu"]) $(k).oninput=e=>{S[k]=+e.target.value||0;update();};
+  $("usePab").onchange=e=>{S.usePab=e.target.checked;update();};
+  $("incCIS").onchange=e=>{S.incCIS=e.target.checked;update();};
+  $("pref").onchange=e=>{S.pref=e.target.value;update();};
+  $("sortBy").onchange=e=>{S.sortBy=e.target.value;update();};
+  document.querySelectorAll("[data-house]").forEach(b=>b.onclick=()=>{S.house=b.dataset.house;sync();update();});
+  $("reset").onclick=()=>{const keep={pins:S.pins,excl:S.excl,rent:S.rent};S=Object.assign(structuredClone(DEF),keep);sync();update();};
+  $("clearManual").onclick=()=>{S.pins=[];S.excl=[];update();};
+  $("copy").onclick=()=>{const t=$("tsv").value;navigator.clipboard.writeText(t).then(()=>toast("Copiado. Pégalo en Excel o en el PDF.")).catch(()=>{$("tsv").hidden=false;$("tsv").select();toast("Selecciona y copia el texto de abajo.");});};
+  $("tbl").addEventListener("click",e=>{
+    const p=e.target.closest("[data-pin]"),x=e.target.closest("[data-ex]");
+    if(p){const k=+p.dataset.pin;S.pins=S.pins.includes(k)?S.pins.filter(v=>v!==k):[...S.pins,k];S.excl=S.excl.filter(v=>v!==k);update();return;}
+    if(x){const k=+x.dataset.ex;S.excl=S.excl.includes(k)?S.excl.filter(v=>v!==k):[...S.excl,k];S.pins=S.pins.filter(v=>v!==k);update();return;}
+    if(e.target.closest("input"))return;
+    const tr=e.target.closest("tr.main");if(tr){const k=+tr.dataset.cod;open=open===k?null:k;render();}
+  });
+  $("mapLines").onchange=()=>render();
+  $("plan").onchange=e=>{S.plan=e.target.checked;update();};
+  $("planTarget").onchange=e=>{S.planTarget=+e.target.value;update();};
+  let dl=null;
+  const webDl={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:"application/pdf"}));const a=document.createElement("a");a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:"saved"};}};
+  (async()=>{if(typeof window.claude?.use==="function"){try{dl=await window.claude.use("downloads");}catch(e){dl=null;}}else dl=webDl;if(dl&&window.jspdf)$("pdf").hidden=false;})();
+  $("pdf").onclick=async()=>{
+    let buf;try{buf=buildAnexoPDF(lastOrder);}catch(e){toast("No se pudo generar el PDF.");return;}
+    try{await dl.save({filename:"Anexo_XI_preferencias.pdf",data:buf});toast("PDF descargado.");}
+    catch(e){const c=e&&e.code;
+      if(c==="declined")toast("Descarga cancelada.");
+      else if(c==="rate_limited")toast("Ya hay una descarga pendiente. Prueba en unos segundos.");
+      else if(c==="host_unavailable")toast("Esta app no guarda archivos. Abre la página en el navegador o en el ordenador.");
+      else{toast("La descarga no está disponible aquí.");$("pdf").hidden=true;}}
+  };
+  const goRow=cod=>{open=cod;render();const tr=document.querySelector(`tr.main[data-cod="${cod}"]`);if(tr){tr.scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});tr.focus({preventScroll:true});}};
+  $("map").addEventListener("click",e=>{const d=e.target.closest(".dot");if(d)goRow(+d.dataset.cod);});
+  $("map").addEventListener("keydown",e=>{const d=e.target.closest(".dot");if(d&&(e.key==="Enter"||e.key===" ")){e.preventDefault();goRow(+d.dataset.cod);}});
+  $("tbl").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("tr.main")){const k=+e.target.dataset.cod;open=open===k?null:k;render();}});
+  $("tbl").addEventListener("change",e=>{const r=e.target.closest("[data-rent]");if(r){const k=+r.dataset.rent,v=+r.value;const c=C.find(c=>c.cod===k);if(!v||v===c.rentAuto)delete S.rent[k];else S.rent[k]=v;update();}});
+}
+function lbl(){$("w_eco_v").textContent=S.w_eco;$("w_near_v").textContent=S.w_near;$("w_life_v").textContent=S.w_life;$("w_dem_v").textContent=S.w_dem;
+  $("pabCost_v").textContent=S.pabCost+" €/mes";$("m2_v").textContent=S.m2+" m²";$("horizon_v").textContent=fmtY(S.horizon);$("perm_v").textContent=fmtY(S.perm);$("visits_v").textContent=S.visits;$("ekm_v").textContent=S.ekm.toFixed(2)+" €";$("base_v").textContent=S.base+" €/mes";}
+function sync(){
+  $("origin").value=S.origin;$("customLL").hidden=ORIGINS[S.origin][1]!=null;$("lat").value=S.lat;$("lon").value=S.lon;
+  $("homeProv").querySelectorAll("input").forEach(i=>i.checked=S.home.includes(i.value));
+  for(const k of ["w_eco","w_near","w_life","w_dem","pabCost","visits","ekm","base","m2","horizon","perm","tBal","tCan","tCeu"]) $(k).value=S[k];
+  $("plan").checked=S.plan;
+  $("usePab").checked=S.usePab;$("incCIS").checked=S.incCIS;$("pref").value=S.pref;$("sortBy").value=S.sortBy;
+  document.querySelectorAll("[data-house]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.house===S.house));
+  lbl();
+}
+let tt;function toast(m){$("toast").textContent=m;clearTimeout(tt);tt=setTimeout(()=>$("toast").textContent="",3500);}
+function update(){save();render();}
+initControls();render();
+</script>
