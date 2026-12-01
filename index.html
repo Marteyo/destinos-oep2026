@@ -58,6 +58,9 @@ main{display:flex;flex-direction:column;gap:20px;min-width:0}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
 .cardhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.colpick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
+.colpick>span{font-size:12px;color:var(--muted);margin-right:2px}
+#tbl.h3 thead th:nth-child(3),#tbl.h3 tr.main>td:nth-child(3),#tbl.h4 thead th:nth-child(4),#tbl.h4 tr.main>td:nth-child(4),#tbl.h5 thead th:nth-child(5),#tbl.h5 tr.main>td:nth-child(5),#tbl.h6 thead th:nth-child(6),#tbl.h6 tr.main>td:nth-child(6),#tbl.h7 thead th:nth-child(7),#tbl.h7 tr.main>td:nth-child(7),#tbl.h8 thead th:nth-child(8),#tbl.h8 tr.main>td:nth-child(8),#tbl.h9 thead th:nth-child(9),#tbl.h9 tr.main>td:nth-child(9),#tbl.h10 thead th:nth-child(10),#tbl.h10 tr.main>td:nth-child(10),#tbl.h11 thead th:nth-child(11),#tbl.h11 tr.main>td:nth-child(11),#tbl.h12 thead th:nth-child(12),#tbl.h12 tr.main>td:nth-child(12){display:none}
 .btn{font:inherit;font-size:12.5px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:6px 10px;cursor:pointer}
 .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
 .tablewrap{overflow-x:auto;margin:0 -16px;padding:0 16px}
@@ -223,6 +226,7 @@ textarea{width:100%;box-sizing:border-box;font-family:var(--f-mono);font-size:12
       </div>
     </div>
     <p class="hint" style="margin-bottom:10px">Pulsa una fila para ver el desglose y corregir el alquiler. ★ fija un centro arriba en el orden en que los marques; ✕ lo manda al final.</p>
+    <div class="checks colpick" id="colPick" role="group" aria-label="Columnas visibles"><span>Columnas:</span></div>
     <div class="tablewrap"><table id="tbl"></table></div>
   </section>
 
@@ -441,7 +445,7 @@ const RT=[
 [951,618,912,593,930,605,901,592,985,662,687,460,78,56,107,86,295,195,346,253,205,137,78,56,522,361,668,459,657,428,682,461,403,264,403,264,373,258,425,278,439,292,355,233,337,216,10,12,24,25,142,103,297,195,313,214,304,208,337,222,337,222,513,351,629,407,747,489,639,421,646,460,491,326,593,384,616,412,340,236,435,301,541,364,862,570,808,556,210,146,550,413,550,413,550,413,533,365,443,310,289,207,617,420,347,253,412,287,357,241,519,359,481,351,989,640,617,421,405,276,10,12,425,278,522,361,533,365,289,196,403,264,205,137,398,257],
 [552,363,513,339,531,351,502,337,586,408,390,285,417,276,359,252,420,280,471,338,360,241,417,276,523,363,406,267,304,207,324,244,38,35,38,35,40,51,34,34,45,49,51,45,73,57,408,268,391,258,262,186,157,115,174,135,165,118,66,55,66,55,114,97,245,170,348,235,240,167,247,206,92,72,228,155,217,158,316,227,266,194,339,230,463,316,424,319,542,381,633,425,633,425,633,425,662,452,384,262,404,282,615,399,347,247,541,375,486,328,522,359,512,387,590,386,615,400,534,363,408,268,34,34,523,363,662,452,418,282,38,35,360,241,4,8]];
 const RT_IDX=new Map(RT_COD.map((c,i)=>[c,i]));
-const DEF={origin:1,lat:39.4699,lon:-0.3763,home:["Valencia","Alicante"],w_eco:35,w_near:40,w_life:15,w_dem:10,plan:true,horizon:3,perm:2,planTarget:0,m2:60,house:"piso",usePab:true,pabCost:80,visits:3,ekm:0.20,tBal:120,tCan:240,tCeu:180,base:700,pref:"5",incCIS:true,sortBy:"score",pins:[],excl:[],rent:{}};
+const DEF={origin:1,lat:39.4699,lon:-0.3763,home:["Valencia","Alicante"],w_eco:35,w_near:40,w_life:15,w_dem:10,plan:true,horizon:3,perm:2,planTarget:0,m2:60,house:"piso",usePab:true,pabCost:80,visits:3,ekm:0.20,tBal:120,tCan:240,tCeu:180,base:700,pref:"5",incCIS:true,sortBy:"score",pins:[],excl:[],rent:{},hideCols:[7]};
 let S;
 function load(){try{const s=JSON.parse(localStorage.getItem("oep26")||"null");S=Object.assign(structuredClone(DEF),s||{});}catch(e){S=structuredClone(DEF);}}
 function save(){try{localStorage.setItem("oep26",JSON.stringify(S));}catch(e){}}
@@ -565,6 +569,7 @@ function render(){
     return main+det;
   }).join("");
   $("tbl").innerHTML=th+"<tbody>"+rows+"</tbody>";
+  $("tbl").className=(S.hideCols||[]).map(n=>"h"+n).join(" ");
   // anexo
   const ax=[...order,SSCC];
   $("anexo").innerHTML=`<div style="font-weight:600"><span>Ord.</span><span>Centro</span><span>COD</span></div>`+ax.map((c,i)=>`<div${c.sscc?' style="color:var(--muted)" title="No es un centro penitenciario: se añade al final para completar las 81 líneas del Anexo XI"':""}><span>${i+1}</span><span>${c.name}</span><span>${c.cod}</span></div>`).join("");
@@ -719,6 +724,10 @@ function initControls(){
   $("sortBy").onchange=e=>{S.sortBy=e.target.value;update();};
   document.querySelectorAll("[data-house]").forEach(b=>b.onclick=()=>{S.house=b.dataset.house;sync();update();});
   $("reset").onclick=()=>{const keep={pins:S.pins,excl:S.excl,rent:S.rent};S=Object.assign(structuredClone(DEF),keep);sync();update();};
+  const COLS=[[3,"Distancia"],[4,"Sueldo neto"],[5,"Vivienda"],[6,"Viajes"],[7,"Vida"],[8,"Te queda"],[9,"En N años"],[10,"Horario"],[11,"Demanda"],[12,"Puntuación"]];
+  for(const [n,lab] of COLS){const l=document.createElement("label"),i=document.createElement("input");i.type="checkbox";i.dataset.col=n;i.checked=!(S.hideCols||[]).includes(n);
+    i.onchange=()=>{const h=new Set(S.hideCols||[]);i.checked?h.delete(n):h.add(n);S.hideCols=[...h].sort((a,b)=>a-b);update();};
+    l.append(i," "+lab);$("colPick").append(l);}
   $("clearManual").onclick=()=>{S.pins=[];S.excl=[];update();};
   $("copy").onclick=()=>{const t=$("tsv").value;navigator.clipboard.writeText(t).then(()=>toast("Copiado. Pégalo en Excel o en el PDF.")).catch(()=>{$("tsv").hidden=false;$("tsv").select();toast("Selecciona y copia el texto de abajo.");});};
   $("tbl").addEventListener("click",e=>{
@@ -752,6 +761,7 @@ function initControls(){
 function lbl(){$("w_eco_v").textContent=S.w_eco;$("w_near_v").textContent=S.w_near;$("w_life_v").textContent=S.w_life;$("w_dem_v").textContent=S.w_dem;
   $("pabCost_v").textContent=S.pabCost+" €/mes";$("m2_v").textContent=S.m2+" m²";$("horizon_v").textContent=fmtY(S.horizon);$("perm_v").textContent=fmtY(S.perm);$("visits_v").textContent=S.visits;$("ekm_v").textContent=S.ekm.toFixed(2)+" €";$("base_v").textContent=S.base+" €/mes";}
 function sync(){
+  document.querySelectorAll("#colPick input").forEach(i=>{i.checked=!(S.hideCols||[]).includes(+i.dataset.col);});
   $("origin").value=S.origin;$("customLL").hidden=ORIGINS[S.origin][1]!=null;$("lat").value=S.lat;$("lon").value=S.lon;
   $("homeProv").querySelectorAll("input").forEach(i=>i.checked=S.home.includes(i.value));
   for(const k of ["w_eco","w_near","w_life","w_dem","pabCost","visits","ekm","base","m2","horizon","perm","tBal","tCan","tCeu"]) $(k).value=S[k];
